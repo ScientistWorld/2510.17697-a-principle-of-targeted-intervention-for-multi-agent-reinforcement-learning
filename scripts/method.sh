@@ -1,14 +1,5 @@
-#!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
-
-cd /home/user
-
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+"${ROOT_DIR}/scripts/_run_iql_condition.sh" iql psi_iql "${ROOT_DIR}/checkpoints/mpe_iql_psi.json"

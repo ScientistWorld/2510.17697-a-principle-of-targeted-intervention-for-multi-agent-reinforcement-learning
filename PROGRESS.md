@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the core reproducible experiment: MPE Simple Spread fixed-target landmark with IQL.
+- Vendored the authors' official PSI/JaxMARL implementation into `method/psi_official`.
+- Added JSON artifact export to the official IQL entrypoint without changing the learning algorithm.
+- Added reusable scripts for Base MARL, Intrinsic Reward ablation, PSI, evaluation, downloads, and end-to-end reproduction.
 
-## Results
+## Results Achieved
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. `scoring/scores.json` will be produced by `scripts/evaluate.sh` after training artifacts exist.
 
-## Remaining
+## What Remains
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first MPE IQL job for Base MARL, Intrinsic Reward, and PSI.
+- Inspect `scoring/scores.json` and compare against `scoring/reference.json`.
+- If the first run is unstable or too slow, adjust only scale parameters while preserving the paper's procedure.
 
-## Issues
+## Issues Encountered
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper reports MPE results as plots, not exact tables. `scoring/reference.json` uses approximate final plotted values and documents that deviation.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- None in the algorithm for the minimum MPE IQL reproduction. The official authors' code is used with an added artifact writer.

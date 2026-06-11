@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+This workspace reproduces the core claim of "A Principle of Targeted Intervention for Multi-Agent Reinforcement Learning": a targeted pre-strategy intervention can improve cooperative task performance while steering one selected agent toward an additional desired outcome.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+The first reproduction target is the paper's MPE Simple Spread fixed-landmark experiment with IQL. It compares Base MARL, an Intrinsic Reward ablation, and PSI using the authors' official JAX implementation.

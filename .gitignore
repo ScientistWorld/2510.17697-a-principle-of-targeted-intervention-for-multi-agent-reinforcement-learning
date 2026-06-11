@@ -84,6 +84,9 @@ shared/
 .envrc
 .claude/
 .codex/
+.git-shims/
+tmp/
+!tmp/.gitkeep
 
 # Agent-generated scaffolding files
 codex/

@@ -1,15 +1,12 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Evaluation reads method artifacts from `checkpoints/` and writes `scoring/scores.json`. The minimum experiment is `mpe_iql_fixed_landmark`, matching the paper's fixed-target MPE setting with an IQL backbone.
 
-## Metrics
+Metrics:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `extrinsic_return`: greedy policy return for the shared MPE task. Higher is better, even though returns are usually negative.
+- `intrinsic_return`: greedy policy return for the targeted agent's secondary objective. Higher is better.
+- `intervention_scope_agents`: number of agents receiving an explicit intervention or secondary-objective module. Lower is better as a constraint because the paper's claim is targeted rather than global intervention.
+- `train_timesteps`: environment timesteps processed during training. Lower is better as a resource constraint.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The paper reports most final values in plots rather than tables. `scoring/reference.json` therefore records approximate plotted end values for the reproduced MPE comparison and labels them as approximate.

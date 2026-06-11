@@ -14,6 +14,25 @@
 # Use: uv pip install --system <packages>
 # Do NOT create a venv (python -m venv, virtualenv, etc.).
 
-set -e
+set -euo pipefail
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "jax[cuda12]==0.4.25" \
+  "flax==0.8.4" \
+  "safetensors" \
+  "chex==0.1.86" \
+  "brax==0.10.3" \
+  "mujoco==3.1.3" \
+  "matplotlib" \
+  "pillow" \
+  "scipy==1.12.0" \
+  "gymnax==0.0.9" \
+  "numba==0.61.2" \
+  "optax==0.2.2" \
+  "distrax==0.1.5" \
+  "flashbax==0.1.0" \
+  "wandb==0.21.0" \
+  "hydra-core>=1.3.2" \
+  "omegaconf>=2.3.0" \
+  "pettingzoo==1.25.0" \
+  "tqdm>=4.67.1"
