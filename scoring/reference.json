@@ -1,7 +1,7 @@
 {
   "experiments": {
     "mpe_iql_fixed_landmark": {
-      "description": "MPE Simple Spread fixed-target scenario with IQL backbone. Reference values are approximate final plotted values from the paper's MPE fixed-landmark figures; the manuscript does not provide exact numeric tables.",
+      "description": "MPE Simple Spread fixed-target scenario with IQL backbone. Reference values are rounded final plotted values from Appendix Figure 8; the manuscript does not provide exact numeric tables.",
       "weight": 1.0,
       "primary_metric": "extrinsic_return",
       "metrics": {
@@ -25,22 +25,22 @@
       "results": {
         "base_marl_iql": {
           "type": "baseline",
-          "extrinsic_return": -95.0,
-          "intrinsic_return": -16.0,
+          "extrinsic_return": -47.0,
+          "intrinsic_return": -23.5,
           "intervention_scope_agents": 0.0,
           "train_timesteps": 2000000.0
         },
         "intrinsic_reward_iql": {
           "type": "baseline",
-          "extrinsic_return": -90.0,
-          "intrinsic_return": -13.0,
+          "extrinsic_return": -37.0,
+          "intrinsic_return": -9.8,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         },
         "psi_iql": {
           "type": "proposed",
-          "extrinsic_return": -65.0,
-          "intrinsic_return": -12.0,
+          "extrinsic_return": -36.0,
+          "intrinsic_return": -9.8,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         }

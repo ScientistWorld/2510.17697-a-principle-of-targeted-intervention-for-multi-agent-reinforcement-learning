@@ -27,7 +27,7 @@ PSI improves the shared task return and targeted-objective return relative to Ba
 
 ## Issues Encountered
 
-- The paper reports MPE results as plots, not exact tables. `scoring/reference.json` uses approximate final plotted values and documents that deviation.
+- The paper reports MPE results as plots, not exact tables. `scoring/reference.json` uses rounded final values read from Appendix Figure 8; an earlier rough transcription used initial-condition-scale values for two curves and was corrected after validation flagged the mismatch.
 - First compute job completed the first Base MARL training run but failed while exporting artifacts because the official JAX scan body returned `None` instead of metrics. The artifact hook now collects the metrics dictionary from the scan.
 - The test node reported a CUDA JAX plugin executable-stack error and fell back to CPU. The wrapper now sets `JAX_PLATFORMS=cpu` by default so the reproduction remains stable; this changes execution hardware only, not the MARL procedure.
 
