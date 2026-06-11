@@ -1,5 +1,9 @@
 # Progress
 
+## Current Milestone
+
+`core_claim`
+
 ## What Works
 
 - Read the paper and identified the core reproducible experiment: MPE Simple Spread fixed-target landmark with IQL.
@@ -7,6 +11,7 @@
 - Added JSON artifact export to the official IQL entrypoint without changing the learning algorithm.
 - Added reusable scripts for Base MARL, Intrinsic Reward ablation, PSI, evaluation, downloads, and end-to-end reproduction.
 - Completed the core MPE IQL reproduction job and wrote `scoring/scores.json`.
+- Validated the packaged gym with `python validate.py --compare`.
 
 ## Results Achieved
 
