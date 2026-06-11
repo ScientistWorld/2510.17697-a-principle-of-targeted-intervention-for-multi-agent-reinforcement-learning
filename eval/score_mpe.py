@@ -8,10 +8,17 @@ import json
 from pathlib import Path
 
 
-METHOD_FILES = {
-    "base_marl_iql": "mpe_iql_base.json",
-    "intrinsic_reward_iql": "mpe_iql_intrinsic.json",
-    "psi_iql": "mpe_iql_psi.json",
+EXPERIMENT_FILES = {
+    "mpe_iql_fixed_landmark": {
+        "base_marl_iql": "mpe_iql_base.json",
+        "intrinsic_reward_iql": "mpe_iql_intrinsic.json",
+        "psi_iql": "mpe_iql_psi.json",
+    },
+    "mpe_iql_farthest_landmark": {
+        "base_marl_iql_scenario2": "mpe_iql_scenario2_base.json",
+        "intrinsic_reward_iql_scenario2": "mpe_iql_scenario2_intrinsic.json",
+        "psi_iql_scenario2": "mpe_iql_scenario2_psi.json",
+    },
 }
 
 
@@ -33,26 +40,24 @@ def _result_for(method_name: str, artifact: dict) -> dict:
         "extrinsic_return": _metric(artifact, "test_returned_episode_extrinsic_returns"),
         "intrinsic_return": _metric(artifact, "test_returned_episode_intrinsic_returns"),
         "train_timesteps": float(cfg.get("TOTAL_TIMESTEPS", 0)),
-        "intervention_scope_agents": 1.0 if method_name != "base_marl_iql" else 0.0,
+        "intervention_scope_agents": 0.0 if method_name.startswith("base_marl") else 1.0,
     }
     return {k: v for k, v in result.items() if v is not None}
 
 
 def score(input_dir: Path) -> dict:
-    results = {}
-    for method_name, filename in METHOD_FILES.items():
-        path = input_dir / filename
-        if not path.exists():
-            continue
-        results[method_name] = _result_for(method_name, _read_artifact(path))
+    experiments = {}
+    for experiment_name, method_files in EXPERIMENT_FILES.items():
+        results = {}
+        for method_name, filename in method_files.items():
+            path = input_dir / filename
+            if not path.exists():
+                continue
+            results[method_name] = _result_for(method_name, _read_artifact(path))
+        if results:
+            experiments[experiment_name] = {"results": results}
 
-    return {
-        "experiments": {
-            "mpe_iql_fixed_landmark": {
-                "results": results,
-            }
-        }
-    }
+    return {"experiments": experiments}
 
 
 def main() -> None:

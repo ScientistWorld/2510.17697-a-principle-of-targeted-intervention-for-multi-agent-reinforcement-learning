@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 3 ]; then
-  echo "Usage: $0 <hydra-alg> <method-name> <output-json>" >&2
+if [ "$#" -lt 3 ] || [ "$#" -gt 4 ]; then
+  echo "Usage: $0 <hydra-alg> <method-name> <output-json> [zero-index-target]" >&2
   exit 2
 fi
 
 HYDRA_ALG="$1"
 METHOD_NAME="$2"
 OUTPUT_JSON="$3"
+ZERO_INDEX="${4:-true}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 QL_DIR="${ROOT_DIR}/method/psi_official/baselines/QLearning"
@@ -43,6 +44,6 @@ python iql_pre.py \
   alg.TEST_NUM_STEPS="${TEST_NUM_STEPS}" \
   alg.TEST_INTERVAL="${TEST_INTERVAL}" \
   alg.SEED="${SEED}" \
-  alg.ENV_KWARGS.zero_index=true \
+  alg.ENV_KWARGS.zero_index="${ZERO_INDEX}" \
   hydra.run.dir="${ROOT_DIR}/logs/hydra_${METHOD_NAME}" \
   hydra.output_subdir=null

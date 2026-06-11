@@ -1,7 +1,12 @@
 # Targets
 
-Primary target: maximize `extrinsic_return` on `mpe_iql_fixed_landmark`, the cooperative Simple Spread task return.
+Primary target: maximize `extrinsic_return` on the MPE Simple Spread experiments, the cooperative task return.
 
-Secondary target: maximize `intrinsic_return`, which measures the targeted agent's adherence to the fixed-landmark objective.
+Secondary target: maximize `intrinsic_return`, which measures the targeted agent's adherence to the experiment's additional desired outcome.
+
+Experiments:
+
+- `mpe_iql_fixed_landmark`: one selected agent is guided toward a predetermined landmark.
+- `mpe_iql_farthest_landmark`: one selected agent is guided toward the landmark farthest from its teammates.
 
 Constraint targets: keep `intervention_scope_agents` at one for targeted methods and do not improve results merely by increasing `train_timesteps`.

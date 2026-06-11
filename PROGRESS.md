@@ -33,7 +33,8 @@ PSI improves the shared task return and targeted-objective return relative to Ba
 
 ## What Remains
 
-- Higher milestones would require adding more paper settings such as the MPE farthest-landmark scenario, VDN/QMIX backbones, or Hanabi tasks.
+- A new job is staged for the MPE farthest-landmark scenario with the same IQL backbone. If it completes and supports the same trend, the milestone can advance to `core_claim_plus`.
+- Higher milestones after that would require adding more paper settings such as VDN/QMIX backbones or Hanabi tasks.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
 ## Issues Encountered

@@ -2,7 +2,7 @@
   "experiments": {
     "mpe_iql_fixed_landmark": {
       "description": "MPE Simple Spread fixed-target scenario with IQL backbone. Reference values are rounded final plotted values from Appendix Figure 8; the manuscript does not provide exact numeric tables.",
-      "weight": 1.0,
+      "weight": 0.6,
       "primary_metric": "extrinsic_return",
       "metrics": {
         "extrinsic_return": {
@@ -41,6 +41,52 @@
           "type": "proposed",
           "extrinsic_return": -36.0,
           "intrinsic_return": -9.8,
+          "intervention_scope_agents": 1.0,
+          "train_timesteps": 2000000.0
+        }
+      }
+    },
+    "mpe_iql_farthest_landmark": {
+      "description": "MPE Simple Spread dynamic farthest-landmark scenario with IQL backbone. Reference values are rounded final plotted values read from the paper's appendix plots; the manuscript does not provide exact numeric tables.",
+      "weight": 0.4,
+      "primary_metric": "extrinsic_return",
+      "metrics": {
+        "extrinsic_return": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "intrinsic_return": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "intervention_scope_agents": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "train_timesteps": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "base_marl_iql_scenario2": {
+          "type": "baseline",
+          "extrinsic_return": -48.0,
+          "intrinsic_return": -17.0,
+          "intervention_scope_agents": 0.0,
+          "train_timesteps": 2000000.0
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "type": "baseline",
+          "extrinsic_return": -44.0,
+          "intrinsic_return": -13.0,
+          "intervention_scope_agents": 1.0,
+          "train_timesteps": 2000000.0
+        },
+        "psi_iql_scenario2": {
+          "type": "proposed",
+          "extrinsic_return": -43.0,
+          "intrinsic_return": -13.5,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         }
