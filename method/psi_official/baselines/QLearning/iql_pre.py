@@ -519,7 +519,7 @@ def make_train(config, env):
 
             runner_state = (train_state, buffer_state, test_state, rng)
 
-            return runner_state, None
+            return runner_state, metrics
 
         def get_greedy_metrics(rng, train_state):
             """Help function to test greedy policy during training"""

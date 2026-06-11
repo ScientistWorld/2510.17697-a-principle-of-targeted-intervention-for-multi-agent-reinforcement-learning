@@ -20,6 +20,8 @@ No compute job has completed yet. `scoring/scores.json` will be produced by `scr
 ## Issues Encountered
 
 - The paper reports MPE results as plots, not exact tables. `scoring/reference.json` uses approximate final plotted values and documents that deviation.
+- First compute job completed the first Base MARL training run but failed while exporting artifacts because the official JAX scan body returned `None` instead of metrics. The artifact hook now collects the metrics dictionary from the scan.
+- The test node reported a CUDA JAX plugin executable-stack error and fell back to CPU. The wrapper now sets `JAX_PLATFORMS=cpu` by default so the reproduction remains stable; this changes execution hardware only, not the MARL procedure.
 
 ## Deviations from Paper
 

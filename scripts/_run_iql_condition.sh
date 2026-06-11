@@ -26,6 +26,7 @@ mkdir -p "$(dirname "${OUTPUT_JSON}")" "${ROOT_DIR}/logs"
 
 cd "${QL_DIR}"
 export PYTHONPATH="${ROOT_DIR}/method/psi_official:${PYTHONPATH:-}"
+export JAX_PLATFORMS="${JAX_PLATFORMS:-cpu}"
 WANDB_MODE=disabled \
 WANDB_SILENT=true \
 PSI_METHOD_NAME="${METHOD_NAME}" \
