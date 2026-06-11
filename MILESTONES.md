@@ -15,4 +15,4 @@
 - Verified the reusable evaluation pipeline with `python validate.py --compare`; separation and score structure checks pass.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones would require adding further backbones or Hanabi settings, but the packaged environment now supports the paper's core targeted-intervention claim.
+- Completed at milestone `core_claim`.
