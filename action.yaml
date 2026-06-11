@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 1
+gpus: 0
 test: true
 milestone: none
-notes: "Run the official PSI MPE IQL reproduction pipeline at paper-scale defaults for Base MARL, Intrinsic Reward, and PSI, then score artifacts."
+notes: "Rerun the official MPE IQL Base MARL, Intrinsic Reward, and PSI pipeline after fixing metric export; force JAX CPU mode to avoid the CUDA plugin loader issue seen on the prior test node."
