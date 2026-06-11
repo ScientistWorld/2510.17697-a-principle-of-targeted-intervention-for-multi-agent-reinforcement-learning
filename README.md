@@ -1,26 +1,74 @@
+# Overview
+
+This workspace reproduces the core claim of "A Principle of Targeted Intervention for Multi-Agent Reinforcement Learning": a targeted pre-strategy intervention can improve cooperative task performance while steering one selected agent toward an additional desired outcome.
+
+The first reproduction target is the paper's MPE Simple Spread fixed-landmark experiment with IQL. It compares Base MARL, an Intrinsic Reward ablation, and PSI using the authors' official JAX implementation.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+The task is cooperative multi-agent reinforcement learning with an additional desired outcome for one designated agent. Agents must still solve the shared environment objective, while the targeted agent should also satisfy a secondary behavioral objective.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The minimum benchmark in this workspace uses MPE Simple Spread with three agents and three landmarks. The primary objective is standard cooperative coverage of landmarks while avoiding collisions. The secondary objective assigns the targeted agent a fixed landmark and measures whether it moves toward that landmark during the episode.
 
-## Research Question
+A valid submission may use any learning method, but it must output the same artifact format consumed by `scripts/evaluate.sh`: JSON files under `checkpoints/` containing final greedy-evaluation returns. The evaluator does not import from `method/`.
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+---
 
-## Why It Matters
+# Method
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+The paper proposes Pre-Strategy Intervention (PSI), a targeted causal intervention for MARL. PSI inserts a pre-decision variable before one selected agent's policy decision. A pre-policy receives the agent observation and a guidance signal derived from the secondary objective, then emits an embedding that is concatenated with the agent's normal learned representation before action-value prediction.
 
-## Success Criteria
+For MPE, the reproduced implementation uses the authors' JAX/JaxMARL IQL code. The PSI agent combines recurrent IQL features, a learned graph embedding over agents/landmarks, and the pre-policy embedding. Training uses the paper's composite reward: environment extrinsic reward plus a weighted intrinsic reward for the targeted agent. The Intrinsic Reward ablation keeps the intrinsic reward but removes the pre-policy/augmented observation pathway; Base MARL removes both.
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The official implementation is vendored in `method/psi_official`, with only a small JSON artifact writer added for reproducible scoring.
+
+---
+
+# Evaluation
+
+Evaluation reads method artifacts from `checkpoints/` and writes `scoring/scores.json`. The minimum experiment is `mpe_iql_fixed_landmark`, matching the paper's fixed-target MPE setting with an IQL backbone.
+
+Metrics:
+
+- `extrinsic_return`: greedy policy return for the shared MPE task. Higher is better, even though returns are usually negative.
+- `intrinsic_return`: greedy policy return for the targeted agent's secondary objective. Higher is better.
+- `intervention_scope_agents`: number of agents receiving an explicit intervention or secondary-objective module. Lower is better as a constraint because the paper's claim is targeted rather than global intervention.
+- `train_timesteps`: environment timesteps processed during training. Lower is better as a resource constraint.
+
+The paper reports most final values in plots rather than tables. `scoring/reference.json` therefore records approximate plotted end values for the reproduced MPE comparison and labels them as approximate.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.1h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:03] - none
+- Read the paper and extracted the PSI method, MPE fixed-landmark setup, baselines, metrics, and hyperparameters.
+- Vendored the official PSI implementation and prepared scripts for the first compute job.
+
+### [2026-06-11 23:25] - none
+- First compute job reached the official Base MARL training loop but failed after training while exporting metrics.
+- Patched the JAX scan to return metrics for artifact scoring and prepared a CPU-mode rerun to avoid the observed CUDA plugin loader issue.
+
+### [2026-06-11 23:48] - core_claim
+- Ran the official MPE fixed-landmark IQL pipeline for Base MARL, Intrinsic Reward ablation, and PSI at 2,000,000 timesteps.
+- PSI achieved extrinsic return -35.91 vs Base MARL -46.26 and Intrinsic Reward -36.13.
+- PSI achieved intrinsic return -9.73 vs Base MARL -24.29 and Intrinsic Reward -9.89 with one intervened agent.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
-
-## Stop Justification
-- Completed at milestone `none`.
+**Current: core_claim**

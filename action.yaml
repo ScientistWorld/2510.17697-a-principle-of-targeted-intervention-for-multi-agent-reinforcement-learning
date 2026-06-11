@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
-test: true
-milestone: none
-notes: "Rerun the official MPE IQL Base MARL, Intrinsic Reward, and PSI pipeline after fixing metric export; force JAX CPU mode to avoid the CUDA plugin loader issue seen on the prior test node."
+test: false
+milestone: core_claim
+notes: "Validation fixed by correcting Appendix Figure 8 reference transcription; core claim reproduced on MPE fixed-landmark IQL with the paper's official algorithm and 2e6 timestep setting."

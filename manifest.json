@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2510.17697",
+    "title": "A Principle of Targeted Intervention for Multi-Agent Reinforcement Learning",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.101,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.101,
+    "total_gpu_hours_used": 0.101,
+    "current_iteration_cpu_hours_used": 0.435,
+    "total_cpu_hours_used": 0.435,
+    "gpu_budget": 30,
+    "duration_sec": 2779.7,
+    "cost_usd": null,
+    "input_tokens": 4284715,
+    "output_tokens": 19842,
+    "cached_input_tokens": 3912320,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4284715,
+    "num_turns": 83,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 648.3924489021301,
+      "building": 12.007578372955322,
+      "installing": 188.0746772289276,
+      "waiting": 1814.6318657398224
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781218683.756247,
+      "finished_at": 1781221463.504784,
+      "duration_sec": 2779.7,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.101,
+      "total_gpu_hours_used": 0.101,
+      "cpu_hours_used": 0.435,
+      "time_breakdown": {
+        "working": 648.3924489021301,
+        "building": 12.007578372955322,
+        "installing": 188.0746772289276,
+        "waiting": 1814.6318657398224
+      },
+      "cost_usd": null,
+      "input_tokens": 4284715,
+      "output_tokens": 19842,
+      "cached_input_tokens": 3912320,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4284715,
+      "num_turns": 83,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 72,
+        "file_edit": 11
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "1408870c-2e9",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-1",
+          "hive_job_id": "3c660a9b",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 364.4,
+          "submitted_at": 1781219344.505538,
+          "started_at": 1781219384.3601208,
+          "completed_at": 1781219748.752255
+        },
+        {
+          "run_id": "73fdaa81-5de",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "8fb276f1",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 1201.0,
+          "submitted_at": 1781220110.1156964,
+          "started_at": 1781220154.3516657,
+          "completed_at": 1781221355.302462
+        }
+      ],
+      "progress_log": "### [2026-06-11 23:03] - none\n- Read the paper and extracted the PSI method, MPE fixed-landmark setup, baselines, metrics, and hyperparameters.\n- Vendored the official PSI implementation and prepared scripts for the first compute job.\n\n### [2026-06-11 23:25] - none\n- First compute job reached the official Base MARL training loop but failed after training while exporting metrics.\n- Patched the JAX scan to return metrics for artifact scoring and prepared a CPU-mode rerun to avoid the observed CUDA plugin loader issue.\n\n### [2026-06-11 23:48] - core_claim\n- Ran the official MPE fixed-landmark IQL pipeline for Base MARL, Intrinsic Reward ablation, and PSI at 2,000,000 timesteps.\n- PSI achieved extrinsic return -35.91 vs Base MARL -46.26 and Intrinsic Reward -36.13.\n- PSI achieved intrinsic return -9.73 vs Base MARL -24.29 and Intrinsic Reward -9.89 with one intervened agent."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
