@@ -6,6 +6,6 @@
 - [x] Add independent evaluator
 - [x] Add scoring reference and target docs
 - [x] Add environment dependency setup
-- [ ] Complete first compute job after artifact-export fix
-- [ ] Validate reproduced scores
-- [ ] Update milestone after job result
+- [x] Complete first compute job after artifact-export fix
+- [x] Validate reproduced scores
+- [x] Update milestone after job result

@@ -6,16 +6,24 @@
 - Vendored the authors' official PSI/JaxMARL implementation into `method/psi_official`.
 - Added JSON artifact export to the official IQL entrypoint without changing the learning algorithm.
 - Added reusable scripts for Base MARL, Intrinsic Reward ablation, PSI, evaluation, downloads, and end-to-end reproduction.
+- Completed the core MPE IQL reproduction job and wrote `scoring/scores.json`.
 
 ## Results Achieved
 
-No compute job has completed yet. `scoring/scores.json` will be produced by `scripts/evaluate.sh` after training artifacts exist.
+Core claim reproduced on MPE Simple Spread fixed-target landmark with IQL at the paper's 2,000,000 timestep setting:
+
+| Method | Extrinsic return | Intrinsic return | Intervened agents |
+|---|---:|---:|---:|
+| Base MARL IQL | -46.26 | -24.29 | 0 |
+| Intrinsic Reward IQL | -36.13 | -9.89 | 1 |
+| PSI IQL | -35.91 | -9.73 | 1 |
+
+PSI improves the shared task return and targeted-objective return relative to Base MARL, and is slightly better than the intrinsic-reward-only ablation while using the same single-agent intervention scope.
 
 ## What Remains
 
-- Run the first MPE IQL job for Base MARL, Intrinsic Reward, and PSI.
-- Inspect `scoring/scores.json` and compare against `scoring/reference.json`.
-- If the first run is unstable or too slow, adjust only scale parameters while preserving the paper's procedure.
+- Higher milestones would require adding more paper settings such as the MPE farthest-landmark scenario, VDN/QMIX backbones, or Hanabi tasks.
+- GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
 ## Issues Encountered
 
@@ -26,3 +34,4 @@ No compute job has completed yet. `scoring/scores.json` will be produced by `scr
 ## Deviations from Paper
 
 - None in the algorithm for the minimum MPE IQL reproduction. The official authors' code is used with an added artifact writer.
+- Execution used CPU JAX rather than GPU JAX because the container's CUDA plugin failed to load on the test node. This changes runtime only, not the training procedure or hyperparameters.
