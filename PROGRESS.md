@@ -9,6 +9,7 @@
 - Implementation authenticity: passed. The vendored authors' JAX/JaxMARL code implements PSI with a pre-policy module, augmented intrinsic-objective signal, one-agent intervention mask, graph features, and IQL value learning.
 - Evaluation honesty: passed. `scripts/evaluate.sh` calls `eval/score_mpe.py`, which does not import from `method/` and only converts generated checkpoint JSON artifacts into `scoring/scores.json`.
 - Deliverables: passed. Briefing, scoring targets/constraints/direction, scripts, environment setup, and validation are present for the minimum MPE IQL benchmark.
+- Follow-up audit issue: the benchmark now declares the MPE farthest-landmark target, but the corresponding artifacts have not been generated yet. `eval/score_mpe.py` now fails by default when target artifacts are missing, with an explicit partial mode reserved for local audits.
 
 ## What Works
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 
@@ -45,7 +46,24 @@ def _result_for(method_name: str, artifact: dict) -> dict:
     return {k: v for k, v in result.items() if v is not None}
 
 
-def score(input_dir: Path) -> dict:
+def _missing_artifacts(input_dir: Path) -> list[str]:
+    missing = []
+    for experiment_name, method_files in EXPERIMENT_FILES.items():
+        for method_name, filename in method_files.items():
+            if not (input_dir / filename).exists():
+                missing.append(f"{experiment_name}/{method_name}: {input_dir / filename}")
+    return missing
+
+
+def score(input_dir: Path, allow_partial: bool = False) -> dict:
+    if not allow_partial:
+        missing = _missing_artifacts(input_dir)
+        if missing:
+            print("Missing required scoring artifacts:", file=sys.stderr)
+            for item in missing:
+                print(f"  - {item}", file=sys.stderr)
+            sys.exit(2)
+
     experiments = {}
     for experiment_name, method_files in EXPERIMENT_FILES.items():
         results = {}
@@ -64,9 +82,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path, default=Path("checkpoints"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Write scores for available artifacts only. scripts/evaluate.sh intentionally does not use this.",
+    )
     args = parser.parse_args()
 
-    scores = score(args.input_dir)
+    scores = score(args.input_dir, allow_partial=args.allow_partial)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as f:
         json.dump(scores, f, indent=2, sort_keys=True)
