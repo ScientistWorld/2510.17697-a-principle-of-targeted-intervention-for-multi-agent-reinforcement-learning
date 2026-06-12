@@ -21,6 +21,7 @@
 - Completed the core MPE IQL reproduction job and wrote `scoring/scores.json`.
 - Completed the MPE IQL farthest-landmark extension and regenerated `scoring/scores.json` with both experiments.
 - Completed two additional independent seeds for all six MPE IQL conditions; evaluation now averages the canonical seed with `checkpoints/seed_1/` and `checkpoints/seed_2/`.
+- Prepared a VDN expansion using the official PSI VDN entrypoint, with artifact export and evaluator routing for separate VDN fixed-landmark and farthest-landmark experiments.
 - Validated the packaged gym with `python validate.py --compare`.
 
 ## Results Achieved
@@ -48,6 +49,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 ## What Remains
 
 - Higher milestones would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
+- A VDN compute job is prepared to run one paper-scale seed across Base MARL, Intrinsic Reward, and PSI for both MPE target scenarios. The milestone remains `core_claim_plus` until those artifacts finish and are evaluated.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
 ## Issues Encountered

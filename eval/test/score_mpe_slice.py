@@ -20,9 +20,9 @@ from typing import Any
 SLICE = "test"
 SPLIT_VERSION = "seed_rank_alternating_v1"
 
-SCENARIO_TO_EXPERIMENT = {
-    "mpe_fixed_target": "mpe_iql_fixed_landmark",
-    "mpe_farthest_landmark": "mpe_iql_farthest_landmark",
+SCENARIO_SUFFIX = {
+    "mpe_fixed_target": "fixed_landmark",
+    "mpe_farthest_landmark": "farthest_landmark",
 }
 
 METRIC_MAP = {
@@ -42,9 +42,24 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _candidate_paths(input_dir: Path) -> list[Path]:
     paths: set[Path] = set()
-    for pattern in ("*.json", "seed_*/*.json", "seeds/seed_*/*.json"):
+    for pattern in ("*.json", "seed_*/*.json", "seeds/seed_*/*.json", "vdn_seed_*/*.json"):
         paths.update(input_dir.glob(pattern))
     return sorted(paths)
+
+
+def _backbone_from_method(method_name: str) -> str | None:
+    for backbone in ("iql", "vdn", "qmix"):
+        if f"_{backbone}" in method_name or method_name.endswith(backbone):
+            return backbone
+    return None
+
+
+def _experiment_for(artifact: dict[str, Any], method_name: str) -> str | None:
+    suffix = SCENARIO_SUFFIX.get(str(artifact.get("scenario")))
+    backbone = _backbone_from_method(method_name)
+    if suffix is None or backbone is None:
+        return None
+    return f"mpe_{backbone}_{suffix}"
 
 
 def _seed_from_path(path: Path, input_dir: Path) -> tuple[int | None, bool]:
@@ -75,13 +90,12 @@ def _discover_artifacts(input_dir: Path) -> dict[tuple[str, str], list[dict[str,
     groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for path in _candidate_paths(input_dir):
         artifact = _read_json(path)
-        scenario = artifact.get("scenario")
-        experiment = SCENARIO_TO_EXPERIMENT.get(str(scenario))
         metrics = artifact.get("metrics")
-        if experiment is None or not isinstance(metrics, dict):
-            continue
 
         method = artifact.get("method") or path.stem
+        experiment = _experiment_for(artifact, str(method))
+        if experiment is None or not isinstance(metrics, dict):
+            continue
         seed, from_seed_dir = _artifact_seed(path, input_dir, artifact)
         groups[(experiment, str(method))].append(
             {

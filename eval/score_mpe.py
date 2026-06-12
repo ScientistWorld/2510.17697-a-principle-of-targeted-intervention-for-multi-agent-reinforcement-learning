@@ -23,6 +23,17 @@ EXPERIMENT_FILES = {
     },
 }
 
+SCENARIO_SUFFIX = {
+    "mpe_fixed_target": "fixed_landmark",
+    "mpe_farthest_landmark": "farthest_landmark",
+}
+
+METRIC_MAP = {
+    "extrinsic_return": "test_returned_episode_extrinsic_returns",
+    "intrinsic_return": "test_returned_episode_intrinsic_returns",
+    "composite_return": "test_returned_episode_mixed_returns",
+}
+
 
 def _read_artifact(path: Path) -> dict:
     with path.open("r", encoding="utf-8") as f:
@@ -46,6 +57,29 @@ def _artifact_paths(input_dir: Path, filename: str) -> list[Path]:
     return paths
 
 
+def _candidate_paths(input_dir: Path) -> list[Path]:
+    paths: set[Path] = set()
+    for pattern in ("*.json", "seed_*/*.json", "seeds/seed_*/*.json", "vdn_seed_*/*.json"):
+        paths.update(input_dir.glob(pattern))
+    return sorted(paths)
+
+
+def _backbone_from_method(method_name: str) -> str | None:
+    for backbone in ("iql", "vdn", "qmix"):
+        if f"_{backbone}" in method_name or method_name.endswith(backbone):
+            return backbone
+    return None
+
+
+def _experiment_for(artifact: dict, method_name: str) -> str | None:
+    scenario = str(artifact.get("scenario"))
+    suffix = SCENARIO_SUFFIX.get(scenario)
+    backbone = _backbone_from_method(method_name)
+    if suffix is None or backbone is None:
+        return None
+    return f"mpe_{backbone}_{suffix}"
+
+
 def _average(values: list[float | None]) -> float | None:
     numeric = [v for v in values if v is not None]
     if not numeric:
@@ -56,15 +90,15 @@ def _average(values: list[float | None]) -> float | None:
 def _result_for(method_name: str, artifacts: list[dict]) -> dict:
     configs = [artifact.get("config", {}) for artifact in artifacts]
     result = {
-        "extrinsic_return": _average(
-            [_metric(artifact, "test_returned_episode_extrinsic_returns") for artifact in artifacts]
-        ),
-        "intrinsic_return": _average(
-            [_metric(artifact, "test_returned_episode_intrinsic_returns") for artifact in artifacts]
-        ),
+        metric_name: _average([_metric(artifact, source_key) for artifact in artifacts])
+        for metric_name, source_key in METRIC_MAP.items()
+    }
+    result.update({
         "train_timesteps": _average([float(cfg.get("TOTAL_TIMESTEPS", 0)) for cfg in configs]),
         "intervention_scope_agents": 0.0 if method_name.startswith("base_marl") else 1.0,
-    }
+    })
+    if result.get("extrinsic_return") is not None and result.get("intrinsic_return") is not None:
+        result["objective_tradeoff_gap"] = result["intrinsic_return"] - result["extrinsic_return"]
     return {k: v for k, v in result.items() if v is not None}
 
 
@@ -97,6 +131,24 @@ def score(input_dir: Path, allow_partial: bool = False) -> dict:
             results[method_name] = _result_for(method_name, artifacts)
         if results:
             experiments[experiment_name] = {"results": results}
+
+    for path in _candidate_paths(input_dir):
+        artifact = _read_artifact(path)
+        method_name = str(artifact.get("method") or path.stem)
+        experiment_name = _experiment_for(artifact, method_name)
+        if experiment_name is None:
+            continue
+        experiments.setdefault(experiment_name, {"results": {}})
+        if method_name in experiments[experiment_name]["results"]:
+            continue
+        paths = [
+            candidate
+            for candidate in _candidate_paths(input_dir)
+            if str(_read_artifact(candidate).get("method") or candidate.stem) == method_name
+            and _experiment_for(_read_artifact(candidate), method_name) == experiment_name
+        ]
+        artifacts = [_read_artifact(candidate) for candidate in paths]
+        experiments[experiment_name]["results"][method_name] = _result_for(method_name, artifacts)
 
     return {"experiments": experiments}
 

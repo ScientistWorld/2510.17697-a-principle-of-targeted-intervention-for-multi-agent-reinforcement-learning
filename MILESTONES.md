@@ -26,3 +26,7 @@
 ### [2026-06-12 03:00] - core_claim_plus
 - Completed independent seed 2 for all fixed-landmark and farthest-landmark MPE IQL conditions.
 - Strict evaluation now reports three-seed aggregates for both MPE IQL experiments and passes `python validate.py --compare`.
+
+### [2026-06-12 03:24] - core_claim_plus
+- Prepared the official VDN PSI entrypoint for artifact export and added evaluator discovery for VDN MPE experiments.
+- Submitting a one-seed VDN expansion job; milestone will not advance until the job finishes and scores are validated.
