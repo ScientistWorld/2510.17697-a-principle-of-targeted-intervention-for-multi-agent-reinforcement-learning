@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added composite_return and objective_tradeoff_gap to train/test slice scorers; completed reference metric descriptions and adjusted weights toward anti-shortcut scoring. Notes: see DESIGN_NOTES.md for seed-split/runtime caveats."
+notes: "Run evaluate_train.sh and evaluate_test.sh on existing final checkpoints; populate train/test score files for inspection."
