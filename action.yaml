@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Seed-rank alternating split over checkpoint artifacts; 36 train metric values and 36 test metric values; train/test primary gaps are small-to-moderate and non-identical, with seed 1 train and seed 2 test. Caveat: train_timesteps is constant for current artifacts and weighted only as a weak resource tie-breaker."
+notes: "Packaging audit passed: download.sh requires no external artifacts, no shared paths are committed, and validate.py passes."
