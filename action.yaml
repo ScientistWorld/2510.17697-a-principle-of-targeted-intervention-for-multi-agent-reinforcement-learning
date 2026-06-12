@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh on existing final checkpoints; populate train/test score files for inspection."
+notes: "Seed-rank alternating split over checkpoint artifacts; 36 train metric values and 36 test metric values; train/test primary gaps are small-to-moderate and non-identical, with seed 1 train and seed 2 test. Caveat: train_timesteps is constant for current artifacts and weighted only as a weak resource tie-breaker."

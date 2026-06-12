@@ -32,7 +32,7 @@
         },
         "train_timesteps": {
           "higher_is_better": false,
-          "coefficient": -0.05,
+          "coefficient": -0.000001,
           "description": "Training environment-step budget used to produce the scored artifact."
         }
       },
@@ -98,7 +98,7 @@
         },
         "train_timesteps": {
           "higher_is_better": false,
-          "coefficient": -0.05,
+          "coefficient": -0.000001,
           "description": "Training environment-step budget used to produce the scored artifact."
         }
       },
