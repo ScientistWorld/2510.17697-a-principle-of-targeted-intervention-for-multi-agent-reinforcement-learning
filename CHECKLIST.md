@@ -9,4 +9,5 @@
 - [x] Complete first compute job after artifact-export fix
 - [x] Validate reproduced scores
 - [x] Update milestone after job result
-- [ ] Run MPE farthest-landmark IQL extension
+- [x] Run MPE farthest-landmark IQL extension
+- [ ] Run full two-scenario MPE IQL reproduction with three seeds
