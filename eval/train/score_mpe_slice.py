@@ -69,7 +69,7 @@ def _seed_from_path(path: Path, input_dir: Path) -> tuple[int | None, bool]:
         rel_parts = path.parts
 
     for part in rel_parts[:-1]:
-        match = re.fullmatch(r"seed_(-?\d+)", part)
+        match = re.fullmatch(r"(?:seed|vdn_seed)_(-?\d+)", part)
         if match:
             return int(match.group(1)), True
     return None, False

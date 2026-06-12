@@ -23,6 +23,7 @@
 - Completed two additional independent seeds for all six MPE IQL conditions; evaluation now averages the canonical seed with `checkpoints/seed_1/` and `checkpoints/seed_2/`.
 - Prepared a VDN expansion using the official PSI VDN entrypoint, with artifact export and evaluator routing for separate VDN fixed-landmark and farthest-landmark experiments.
 - Validated the packaged gym with `python validate.py --compare`.
+- Prepared the next compute submission to run one full paper-scale VDN seed across the same two MPE scenarios. This is an expansion attempt and does not change the current validated milestone until artifacts are generated and scored.
 
 ## Results Achieved
 
@@ -51,6 +52,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 - Higher milestones would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
 - VDN runner scripts are present for a possible future expansion, but no VDN artifacts are part of the validated `scores.json` baseline.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
+- The next submitted job runs VDN on CPU through the same official PSI code path, then writes `scoring/scores.json` from generated artifacts. Train/test split scoring is intentionally skipped for the first VDN seed; those split files require at least two distinct seed artifacts.
 
 ## Issues Encountered
 
@@ -60,6 +62,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 - The farthest-landmark single-seed run supports PSI over Base MARL but not over the intrinsic-reward ablation. This is being followed up with a multi-seed run rather than treated as final evidence for stronger ablation claims.
 - A three-vectorized-seed CPU run timed out after 3600 seconds before the first condition wrote an artifact. The follow-up plan keeps the paper-scale timestep setting but runs one seed per job and aggregates completed seed artifacts in evaluation.
 - Independent seeds 1 and 2 completed successfully within the CPU time limit. The three-seed aggregate supports PSI over Base MARL in both scenarios and over the intrinsic-reward-only ablation on both returns in the farthest-landmark scenario. On fixed-landmark shared task return, PSI remains slightly below the intrinsic-reward-only ablation while retaining better targeted-objective return.
+- The held-out split scorers now recognize both `seed_N/` and `vdn_seed_N/` artifact directories, so a later two-seed VDN expansion can be split without changing evaluator semantics.
 
 ## Deviations from Paper
 

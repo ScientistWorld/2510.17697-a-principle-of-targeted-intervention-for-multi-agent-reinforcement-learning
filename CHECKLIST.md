@@ -12,3 +12,4 @@
 - [x] Run MPE farthest-landmark IQL extension
 - [x] Run full two-scenario MPE IQL reproduction for seed 1
 - [x] Run full two-scenario MPE IQL reproduction for seed 2
+- [ ] Run MPE VDN expansion seed 0

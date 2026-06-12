@@ -34,3 +34,7 @@
 ### [2026-06-12 03:29] - core_claim_plus
 - Final verification confirmed the validated gym is the two-scenario, three-seed MPE IQL reproduction.
 - VDN expansion scripts remain available but are not included in the current scored milestone because no VDN artifacts are present in `scores.json`.
+
+### [2026-06-12 16:00] - core_claim_plus
+- Prepared a follow-up compute job for one full VDN seed using the official PSI VDN entrypoint over the two MPE scenarios.
+- Milestone remains `core_claim_plus` until the VDN artifacts are produced and validated.
