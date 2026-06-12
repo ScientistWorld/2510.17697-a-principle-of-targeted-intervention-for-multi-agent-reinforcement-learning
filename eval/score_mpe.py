@@ -7,6 +7,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from statistics import mean
 
 
 EXPERIMENT_FILES = {
@@ -35,12 +36,33 @@ def _metric(artifact: dict, key: str) -> float | None:
     return float(value)
 
 
-def _result_for(method_name: str, artifact: dict) -> dict:
-    cfg = artifact.get("config", {})
+def _artifact_paths(input_dir: Path, filename: str) -> list[Path]:
+    paths = []
+    canonical = input_dir / filename
+    if canonical.exists():
+        paths.append(canonical)
+    paths.extend(sorted(input_dir.glob(f"seed_*/{filename}")))
+    paths.extend(sorted(input_dir.glob(f"seeds/seed_*/{filename}")))
+    return paths
+
+
+def _average(values: list[float | None]) -> float | None:
+    numeric = [v for v in values if v is not None]
+    if not numeric:
+        return None
+    return float(mean(numeric))
+
+
+def _result_for(method_name: str, artifacts: list[dict]) -> dict:
+    configs = [artifact.get("config", {}) for artifact in artifacts]
     result = {
-        "extrinsic_return": _metric(artifact, "test_returned_episode_extrinsic_returns"),
-        "intrinsic_return": _metric(artifact, "test_returned_episode_intrinsic_returns"),
-        "train_timesteps": float(cfg.get("TOTAL_TIMESTEPS", 0)),
+        "extrinsic_return": _average(
+            [_metric(artifact, "test_returned_episode_extrinsic_returns") for artifact in artifacts]
+        ),
+        "intrinsic_return": _average(
+            [_metric(artifact, "test_returned_episode_intrinsic_returns") for artifact in artifacts]
+        ),
+        "train_timesteps": _average([float(cfg.get("TOTAL_TIMESTEPS", 0)) for cfg in configs]),
         "intervention_scope_agents": 0.0 if method_name.startswith("base_marl") else 1.0,
     }
     return {k: v for k, v in result.items() if v is not None}
@@ -50,7 +72,7 @@ def _missing_artifacts(input_dir: Path) -> list[str]:
     missing = []
     for experiment_name, method_files in EXPERIMENT_FILES.items():
         for method_name, filename in method_files.items():
-            if not (input_dir / filename).exists():
+            if not _artifact_paths(input_dir, filename):
                 missing.append(f"{experiment_name}/{method_name}: {input_dir / filename}")
     return missing
 
@@ -68,10 +90,11 @@ def score(input_dir: Path, allow_partial: bool = False) -> dict:
     for experiment_name, method_files in EXPERIMENT_FILES.items():
         results = {}
         for method_name, filename in method_files.items():
-            path = input_dir / filename
-            if not path.exists():
+            paths = _artifact_paths(input_dir, filename)
+            if not paths:
                 continue
-            results[method_name] = _result_for(method_name, _read_artifact(path))
+            artifacts = [_read_artifact(path) for path in paths]
+            results[method_name] = _result_for(method_name, artifacts)
         if results:
             experiments[experiment_name] = {"results": results}
 

@@ -14,3 +14,7 @@
 ### [2026-06-12 00:19] - core_claim_plus
 - Completed the paper-scale MPE IQL farthest-landmark scenario on a compute job.
 - Strict evaluation now includes both declared MPE IQL experiments and passes `python validate.py --compare`.
+
+### [2026-06-12 01:30] - core_claim_plus
+- A three-vectorized-seed CPU follow-up timed out at the scheduler's 3600 second limit before writing a new artifact.
+- Switched follow-up reproduction to independent one-seed jobs with evaluator aggregation over completed seed artifacts.

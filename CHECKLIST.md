@@ -10,4 +10,4 @@
 - [x] Validate reproduced scores
 - [x] Update milestone after job result
 - [x] Run MPE farthest-landmark IQL extension
-- [ ] Run full two-scenario MPE IQL reproduction with three seeds
+- [ ] Run full two-scenario MPE IQL reproduction with additional independent seeds

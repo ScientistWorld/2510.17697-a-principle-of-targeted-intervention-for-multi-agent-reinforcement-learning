@@ -42,11 +42,11 @@ Additional MPE Simple Spread farthest-landmark scenario with IQL at the same 2,0
 | Intrinsic Reward IQL | -41.67 | -13.08 | 1 |
 | PSI IQL | -43.02 | -13.22 | 1 |
 
-PSI reproduces the paper's plotted PSI value closely and improves both returns relative to Base MARL in this additional scenario. On this single seed, the intrinsic-reward-only ablation is stronger than PSI; a three-seed full MPE IQL job is staged to reduce sensitivity to one random key.
+PSI reproduces the paper's plotted PSI value closely and improves both returns relative to Base MARL in this additional scenario. On this single seed, the intrinsic-reward-only ablation is stronger than PSI; follow-up independent-seed jobs are staged to reduce sensitivity to one random key.
 
 ## What Remains
 
-- A new job is staged to rerun the full two-scenario MPE IQL benchmark with three vectorized seeds and the same paper-scale timestep setting.
+- A new job is staged to run an additional independent seed for the full two-scenario MPE IQL benchmark. The evaluator now averages the canonical artifacts with any `checkpoints/seed_*/` artifacts that are present.
 - Higher milestones after that would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
@@ -56,6 +56,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 - First compute job completed the first Base MARL training run but failed while exporting artifacts because the official JAX scan body returned `None` instead of metrics. The artifact hook now collects the metrics dictionary from the scan.
 - The test node reported a CUDA JAX plugin executable-stack error and fell back to CPU. The wrapper now sets `JAX_PLATFORMS=cpu` by default so the reproduction remains stable; this changes execution hardware only, not the MARL procedure.
 - The farthest-landmark single-seed run supports PSI over Base MARL but not over the intrinsic-reward ablation. This is being followed up with a multi-seed run rather than treated as final evidence for stronger ablation claims.
+- A three-vectorized-seed CPU run timed out after 3600 seconds before the first condition wrote an artifact. The follow-up plan keeps the paper-scale timestep setting but runs one seed per job and aggregates completed seed artifacts in evaluation.
 
 ## Deviations from Paper
 
