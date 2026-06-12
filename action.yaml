@@ -1,8 +1,6 @@
-# Submit the prepared VDN expansion job.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: submit
+# Final verification complete.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run one paper-scale VDN seed for both MPE target scenarios and score it alongside the existing IQL reproduction."
+notes: "Final verification passed for the two-scenario MPE IQL gym; VDN scripts are present but not part of validated scores."

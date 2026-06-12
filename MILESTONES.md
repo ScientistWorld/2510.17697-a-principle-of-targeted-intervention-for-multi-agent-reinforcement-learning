@@ -29,4 +29,8 @@
 
 ### [2026-06-12 03:24] - core_claim_plus
 - Prepared the official VDN PSI entrypoint for artifact export and added evaluator discovery for VDN MPE experiments.
-- Submitting a one-seed VDN expansion job; milestone will not advance until the job finishes and scores are validated.
+- Planned a one-seed VDN expansion job; milestone was not advanced because no VDN artifacts were validated.
+
+### [2026-06-12 03:29] - core_claim_plus
+- Final verification confirmed the validated gym is the two-scenario, three-seed MPE IQL reproduction.
+- VDN expansion scripts remain available but are not included in the current scored milestone because no VDN artifacts are present in `scores.json`.

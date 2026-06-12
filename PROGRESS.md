@@ -49,7 +49,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 ## What Remains
 
 - Higher milestones would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
-- A VDN compute job is prepared to run one paper-scale seed across Base MARL, Intrinsic Reward, and PSI for both MPE target scenarios. The milestone remains `core_claim_plus` until those artifacts finish and are evaluated.
+- VDN runner scripts are present for a possible future expansion, but no VDN artifacts are part of the validated `scores.json` baseline.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
 ## Issues Encountered

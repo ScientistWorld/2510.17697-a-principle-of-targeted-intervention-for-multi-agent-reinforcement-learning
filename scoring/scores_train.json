@@ -70,7 +70,7 @@
         "psi_iql": 1
       }
     },
-    "input_dir": "/home/user/checkpoints",
+    "input_dir": "checkpoints",
     "seeds": {
       "mpe_iql_farthest_landmark": {
         "base_marl_iql_scenario2": [
