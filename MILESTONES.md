@@ -18,3 +18,7 @@
 ### [2026-06-12 01:30] - core_claim_plus
 - A three-vectorized-seed CPU follow-up timed out at the scheduler's 3600 second limit before writing a new artifact.
 - Switched follow-up reproduction to independent one-seed jobs with evaluator aggregation over completed seed artifacts.
+
+### [2026-06-12 02:13] - core_claim_plus
+- Completed independent seed 1 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports two-seed aggregates and passes `python validate.py --compare`.

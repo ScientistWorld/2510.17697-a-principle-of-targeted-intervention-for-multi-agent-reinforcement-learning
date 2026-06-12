@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run independent seed 1 for the full two-scenario MPE IQL benchmark on CPU; evaluator will aggregate completed seed artifacts."
+notes: "Run independent seed 2 for the full two-scenario MPE IQL benchmark on CPU; evaluator will aggregate completed seed artifacts."
