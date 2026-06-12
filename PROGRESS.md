@@ -23,7 +23,7 @@
 - Completed two additional independent seeds for all six MPE IQL conditions; evaluation now averages the canonical seed with `checkpoints/seed_1/` and `checkpoints/seed_2/`.
 - Prepared a VDN expansion using the official PSI VDN entrypoint, with artifact export and evaluator routing for separate VDN fixed-landmark and farthest-landmark experiments.
 - Validated the packaged gym with `python validate.py --compare`.
-- Prepared the next compute submission to run one full paper-scale VDN seed across the same two MPE scenarios. This is an expansion attempt and does not change the current validated milestone until artifacts are generated and scored.
+- Attempted one full paper-scale VDN seed across the same two MPE scenarios. The job timed out before producing validated artifacts, so the current validated milestone and scored results remain the two-scenario, three-seed MPE IQL reproduction.
 
 ## Results Achieved
 
@@ -50,9 +50,9 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 ## What Remains
 
 - Higher milestones would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
-- VDN runner scripts are present for a possible future expansion, but no VDN artifacts are part of the validated `scores.json` baseline.
+- VDN runner scripts are present for a possible future expansion, but the attempted VDN job timed out and no VDN artifacts are part of the validated `scores.json` baseline.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
-- The next submitted job runs VDN on CPU through the same official PSI code path, then writes `scoring/scores.json` from generated artifacts. Train/test split scoring is intentionally skipped for the first VDN seed; those split files require at least two distinct seed artifacts.
+- The VDN expansion attempt ran on CPU through the same official PSI code path but hit the one-hour job timeout. Train/test split scoring remains defined for the validated IQL artifacts and requires at least two distinct seed artifacts for any future VDN split.
 
 ## Issues Encountered
 
