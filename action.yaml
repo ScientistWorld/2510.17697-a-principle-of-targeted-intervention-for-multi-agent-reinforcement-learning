@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Seed-rank train/test split over pregenerated MPE checkpoint artifacts; 4 train metrics and 4 test metrics per method; scripts written, scores produced later."
+notes: "Improvements: added composite_return and objective_tradeoff_gap to train/test slice scorers; completed reference metric descriptions and adjusted weights toward anti-shortcut scoring. Notes: see DESIGN_NOTES.md for seed-split/runtime caveats."

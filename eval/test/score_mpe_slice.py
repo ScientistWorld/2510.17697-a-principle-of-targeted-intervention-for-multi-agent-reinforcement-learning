@@ -28,6 +28,7 @@ SCENARIO_TO_EXPERIMENT = {
 METRIC_MAP = {
     "extrinsic_return": "test_returned_episode_extrinsic_returns",
     "intrinsic_return": "test_returned_episode_intrinsic_returns",
+    "composite_return": "test_returned_episode_mixed_returns",
 }
 
 
@@ -183,6 +184,8 @@ def _result_for(method_name: str, records: list[dict[str, Any]]) -> dict[str, fl
         [_scope_value(artifact, method_name) for artifact in artifacts]
     )
     result["train_timesteps"] = _average([_train_timesteps(artifact) for artifact in artifacts])
+    if result.get("extrinsic_return") is not None and result.get("intrinsic_return") is not None:
+        result["objective_tradeoff_gap"] = result["intrinsic_return"] - result["extrinsic_return"]
     return {key: value for key, value in result.items() if value is not None}
 
 

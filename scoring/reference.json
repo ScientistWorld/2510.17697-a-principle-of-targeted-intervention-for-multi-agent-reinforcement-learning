@@ -7,19 +7,33 @@
       "metrics": {
         "extrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Greedy evaluation return for the shared cooperative MPE task."
         },
         "intrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Greedy evaluation return for the targeted agent's additional desired outcome."
+        },
+        "composite_return": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Combined evaluation return for simultaneously satisfying the cooperative and targeted objectives."
+        },
+        "objective_tradeoff_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalty for improving the targeted objective while leaving the cooperative task much worse."
         },
         "intervention_scope_agents": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.15,
+          "description": "Number of agents receiving explicit intervention, keeping the claim targeted rather than global."
         },
         "train_timesteps": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Training environment-step budget used to produce the scored artifact."
         }
       },
       "results": {
@@ -27,6 +41,8 @@
           "type": "baseline",
           "extrinsic_return": -47.0,
           "intrinsic_return": -23.5,
+          "composite_return": -70.5,
+          "objective_tradeoff_gap": 23.5,
           "intervention_scope_agents": 0.0,
           "train_timesteps": 2000000.0
         },
@@ -34,6 +50,8 @@
           "type": "baseline",
           "extrinsic_return": -37.0,
           "intrinsic_return": -9.8,
+          "composite_return": -46.8,
+          "objective_tradeoff_gap": 27.2,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         },
@@ -41,6 +59,8 @@
           "type": "proposed",
           "extrinsic_return": -36.0,
           "intrinsic_return": -9.8,
+          "composite_return": -45.8,
+          "objective_tradeoff_gap": 26.2,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         }
@@ -53,19 +73,33 @@
       "metrics": {
         "extrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Greedy evaluation return for the shared cooperative MPE task."
         },
         "intrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Greedy evaluation return for the targeted agent's dynamic farthest-landmark objective."
+        },
+        "composite_return": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Combined evaluation return for simultaneously satisfying the cooperative and targeted objectives."
+        },
+        "objective_tradeoff_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalty for improving the targeted objective while leaving the cooperative task much worse."
         },
         "intervention_scope_agents": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.15,
+          "description": "Number of agents receiving explicit intervention, keeping the claim targeted rather than global."
         },
         "train_timesteps": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Training environment-step budget used to produce the scored artifact."
         }
       },
       "results": {
@@ -73,6 +107,8 @@
           "type": "baseline",
           "extrinsic_return": -48.0,
           "intrinsic_return": -17.0,
+          "composite_return": -65.0,
+          "objective_tradeoff_gap": 31.0,
           "intervention_scope_agents": 0.0,
           "train_timesteps": 2000000.0
         },
@@ -80,6 +116,8 @@
           "type": "baseline",
           "extrinsic_return": -44.0,
           "intrinsic_return": -13.0,
+          "composite_return": -57.0,
+          "objective_tradeoff_gap": 31.0,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         },
@@ -87,6 +125,8 @@
           "type": "proposed",
           "extrinsic_return": -43.0,
           "intrinsic_return": -13.5,
+          "composite_return": -56.5,
+          "objective_tradeoff_gap": 29.5,
           "intervention_scope_agents": 1.0,
           "train_timesteps": 2000000.0
         }
