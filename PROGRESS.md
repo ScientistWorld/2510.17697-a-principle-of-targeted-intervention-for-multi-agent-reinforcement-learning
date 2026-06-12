@@ -20,35 +20,34 @@
 - Added reusable scripts for Base MARL, Intrinsic Reward ablation, PSI, evaluation, downloads, and end-to-end reproduction.
 - Completed the core MPE IQL reproduction job and wrote `scoring/scores.json`.
 - Completed the MPE IQL farthest-landmark extension and regenerated `scoring/scores.json` with both experiments.
-- Completed an additional independent seed for all six MPE IQL conditions; evaluation now averages the canonical seed with `checkpoints/seed_1/`.
+- Completed two additional independent seeds for all six MPE IQL conditions; evaluation now averages the canonical seed with `checkpoints/seed_1/` and `checkpoints/seed_2/`.
 - Validated the packaged gym with `python validate.py --compare`.
 
 ## Results Achieved
 
-Core claim reproduced on MPE Simple Spread fixed-target landmark with IQL at the paper's 2,000,000 timestep setting. Current scores average the canonical seed and seed 1:
+Core claim reproduced on MPE Simple Spread fixed-target landmark with IQL at the paper's 2,000,000 timestep setting. Current scores average the canonical seed plus independent seeds 1 and 2:
 
 | Method | Extrinsic return | Intrinsic return | Intervened agents |
 |---|---:|---:|---:|
-| Base MARL IQL | -45.58 | -20.16 | 0 |
-| Intrinsic Reward IQL | -35.92 | -9.47 | 1 |
-| PSI IQL | -36.17 | -9.27 | 1 |
+| Base MARL IQL | -45.52 | -21.38 | 0 |
+| Intrinsic Reward IQL | -36.06 | -9.34 | 1 |
+| PSI IQL | -36.32 | -9.17 | 1 |
 
-PSI improves the shared task return and targeted-objective return relative to Base MARL while using the same single-agent intervention scope as the intrinsic-reward baseline. In the two-seed aggregate, PSI has the strongest targeted-objective return but is slightly below the intrinsic-reward-only ablation on shared task return.
+PSI improves the shared task return and targeted-objective return relative to Base MARL while using the same single-agent intervention scope as the intrinsic-reward baseline. In the three-seed aggregate, PSI has the strongest targeted-objective return but is slightly below the intrinsic-reward-only ablation on shared task return.
 
 Additional MPE Simple Spread farthest-landmark scenario with IQL at the same 2,000,000 timestep setting:
 
 | Method | Extrinsic return | Intrinsic return | Intervened agents |
 |---|---:|---:|---:|
-| Base MARL IQL | -45.58 | -15.05 | 0 |
-| Intrinsic Reward IQL | -43.47 | -13.11 | 1 |
-| PSI IQL | -43.51 | -13.18 | 1 |
+| Base MARL IQL | -45.52 | -15.25 | 0 |
+| Intrinsic Reward IQL | -43.84 | -13.11 | 1 |
+| PSI IQL | -43.14 | -13.07 | 1 |
 
-PSI reproduces the paper's plotted PSI value closely and improves both returns relative to Base MARL in this additional scenario. In the two-seed aggregate, PSI and the intrinsic-reward-only ablation are effectively tied, with the ablation slightly ahead on the reported means; seed 2 is staged to reduce sensitivity to this small gap.
+PSI reproduces the paper's plotted PSI value closely and improves both returns relative to Base MARL in this additional scenario. In the three-seed aggregate, PSI also beats the intrinsic-reward-only ablation on both reported returns for the farthest-landmark scenario.
 
 ## What Remains
 
-- A new job is staged to run independent seed 2 for the full two-scenario MPE IQL benchmark. The evaluator averages the canonical artifacts with any `checkpoints/seed_*/` artifacts that are present.
-- Higher milestones after that would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
+- Higher milestones would require adding more paper settings such as VDN/QMIX backbones, GPSI intervention-scope comparisons, or Hanabi tasks.
 - GPU execution is not currently used because the available JAX CUDA plugin fails to load in the container; CPU execution is validated and produced the core result.
 
 ## Issues Encountered
@@ -58,7 +57,7 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 - The test node reported a CUDA JAX plugin executable-stack error and fell back to CPU. The wrapper now sets `JAX_PLATFORMS=cpu` by default so the reproduction remains stable; this changes execution hardware only, not the MARL procedure.
 - The farthest-landmark single-seed run supports PSI over Base MARL but not over the intrinsic-reward ablation. This is being followed up with a multi-seed run rather than treated as final evidence for stronger ablation claims.
 - A three-vectorized-seed CPU run timed out after 3600 seconds before the first condition wrote an artifact. The follow-up plan keeps the paper-scale timestep setting but runs one seed per job and aggregates completed seed artifacts in evaluation.
-- Independent seed 1 completed successfully within the CPU time limit. The two-seed aggregate still supports PSI over Base MARL but does not show a clear PSI advantage over the intrinsic-reward-only ablation.
+- Independent seeds 1 and 2 completed successfully within the CPU time limit. The three-seed aggregate supports PSI over Base MARL in both scenarios and over the intrinsic-reward-only ablation on both returns in the farthest-landmark scenario. On fixed-landmark shared task return, PSI remains slightly below the intrinsic-reward-only ablation while retaining better targeted-objective return.
 
 ## Deviations from Paper
 

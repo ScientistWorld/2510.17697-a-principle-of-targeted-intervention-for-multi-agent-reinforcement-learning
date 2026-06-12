@@ -22,3 +22,7 @@
 ### [2026-06-12 02:13] - core_claim_plus
 - Completed independent seed 1 for all fixed-landmark and farthest-landmark MPE IQL conditions.
 - Strict evaluation now reports two-seed aggregates and passes `python validate.py --compare`.
+
+### [2026-06-12 03:00] - core_claim_plus
+- Completed independent seed 2 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports three-seed aggregates for both MPE IQL experiments and passes `python validate.py --compare`.

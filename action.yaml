@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Run independent seed 2 for the full two-scenario MPE IQL benchmark on CPU; evaluator will aggregate completed seed artifacts."
+notes: "Completed and validated three-seed aggregates for the two MPE IQL PSI reproduction scenarios; environment is packaged and evaluation passes."
