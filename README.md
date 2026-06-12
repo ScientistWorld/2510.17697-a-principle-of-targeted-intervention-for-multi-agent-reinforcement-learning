@@ -86,12 +86,108 @@ The paper reports most final values in plots rather than tables. `scoring/refere
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 24m | **GPU**: 0.0h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:49] - method_runs
+- Official PSI/JaxMARL code runs end-to-end and exports method artifacts.
+
+### [2026-06-11 23:58] - core_claim
+- Completed the paper-scale MPE IQL fixed-landmark reproduction on a compute job.
+- `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed.
+
+### [2026-06-12 00:19] - core_claim_plus
+- Completed the paper-scale MPE IQL farthest-landmark scenario on a compute job.
+- Strict evaluation now includes both declared MPE IQL experiments and passes `python validate.py --compare`.
+
+### [2026-06-12 01:30] - core_claim_plus
+- A three-vectorized-seed CPU follow-up timed out at the scheduler's 3600 second limit before writing a new artifact.
+- Switched follow-up reproduction to independent one-seed jobs with evaluator aggregation over completed seed artifacts.
+
+### [2026-06-12 02:13] - core_claim_plus
+- Completed independent seed 1 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports two-seed aggregates and passes `python validate.py --compare`.
+
+### [2026-06-12 03:00] - core_claim_plus
+- Completed independent seed 2 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports three-seed aggregates for both MPE IQL experiments and passes `python validate.py --compare`.
+
+</details>
+
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:49] - method_runs
+- Official PSI/JaxMARL code runs end-to-end and exports method artifacts.
+
+### [2026-06-11 23:58] - core_claim
+- Completed the paper-scale MPE IQL fixed-landmark reproduction on a compute job.
+- `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed.
+
+### [2026-06-12 00:19] - core_claim_plus
+- Completed the paper-scale MPE IQL farthest-landmark scenario on a compute job.
+- Strict evaluation now includes both declared MPE IQL experiments and passes `python validate.py --compare`.
+
+### [2026-06-12 01:30] - core_claim_plus
+- A three-vectorized-seed CPU follow-up timed out at the scheduler's 3600 second limit before writing a new artifact.
+- Switched follow-up reproduction to independent one-seed jobs with evaluator aggregation over completed seed artifacts.
+
+### [2026-06-12 02:13] - core_claim_plus
+- Completed independent seed 1 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports two-seed aggregates and passes `python validate.py --compare`.
+
+### [2026-06-12 03:00] - core_claim_plus
+- Completed independent seed 2 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports three-seed aggregates for both MPE IQL experiments and passes `python validate.py --compare`.
+
+</details>
+
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 23:49] - method_runs
+- Official PSI/JaxMARL code runs end-to-end and exports method artifacts.
+
+### [2026-06-11 23:58] - core_claim
+- Completed the paper-scale MPE IQL fixed-landmark reproduction on a compute job.
+- `scripts/evaluate.sh` wrote `scoring/scores.json`, and `python validate.py --compare` passed.
+
+### [2026-06-12 00:19] - core_claim_plus
+- Completed the paper-scale MPE IQL farthest-landmark scenario on a compute job.
+- Strict evaluation now includes both declared MPE IQL experiments and passes `python validate.py --compare`.
+
+### [2026-06-12 01:30] - core_claim_plus
+- A three-vectorized-seed CPU follow-up timed out at the scheduler's 3600 second limit before writing a new artifact.
+- Switched follow-up reproduction to independent one-seed jobs with evaluator aggregation over completed seed artifacts.
+
+### [2026-06-12 02:13] - core_claim_plus
+- Completed independent seed 1 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports two-seed aggregates and passes `python validate.py --compare`.
+
+### [2026-06-12 03:00] - core_claim_plus
+- Completed independent seed 2 for all fixed-landmark and farthest-landmark MPE IQL conditions.
+- Strict evaluation now reports three-seed aggregates for both MPE IQL experiments and passes `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
-
-## Stop Justification
-- Completed at milestone `method_runs`.
+**Current: core_claim_plus**
