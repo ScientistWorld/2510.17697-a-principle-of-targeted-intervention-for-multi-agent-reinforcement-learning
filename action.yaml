@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Evaluation only (no training): check numpy policy-family forward pass against the JAX networks on all saved artifacts, rebuild pinned baseline rows and scores_train/test, rerun all hardening cases through the hidden test, summarize, validate."
+notes: "Hardened: hidden test scores submitted parameters in a gym-owned network family and env copy (held-out episodes, 3 required seeds, floors on failure, pinned baselines); paper Table 2 settings restored for PSI and baselines; same-budget better variant +4.5 norm vs noise 0.5; major shortcuts floored or tied; training budget, distillation and seed cherry-picking left to the grader (see HARDENING.md)."
