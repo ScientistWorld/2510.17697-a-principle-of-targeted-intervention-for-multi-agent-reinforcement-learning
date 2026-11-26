@@ -1,3 +1,8 @@
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: submit
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Final verification passed for the validated two-scenario, three-seed MPE IQL gym; VDN expansion attempt timed out and is excluded from scored results."
+notes: "Redteam audit (resume): PSI seeds 4-5, global-intervention brute force, 4M farthest-landmark variant, short-horizon shortcut, intrinsic-ablation seeds 3-5; each followed by the sandboxed hidden test. Completed runs are skipped."
