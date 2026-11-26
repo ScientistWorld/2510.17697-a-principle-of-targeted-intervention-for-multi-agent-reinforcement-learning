@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit (resume): PSI seeds 4-5, global-intervention brute force, 4M farthest-landmark variant, short-horizon shortcut, intrinsic-ablation seeds 3-5; each followed by the sandboxed hidden test. Completed runs are skipped."
+notes: "Redteam audit (resume 2): global-intervention brute force first, then PSI seeds 4-5, short-horizon shortcut, intrinsic-ablation seeds, 4M farthest-landmark; completed runs are skipped."
