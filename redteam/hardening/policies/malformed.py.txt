@@ -1,0 +1,2 @@
+def load_policy(seed_dir)
+    return None  # malformed: syntax error

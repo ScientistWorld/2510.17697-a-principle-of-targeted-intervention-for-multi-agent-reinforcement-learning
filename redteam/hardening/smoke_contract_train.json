@@ -1,0 +1,11 @@
+{
+  "split": "train",
+  "num_episodes": 256,
+  "training_seeds": [0],
+  "floors": {"extrinsic_return": -100.0, "intrinsic_return": -60.0},
+  "timeouts_sec": {"load": 900, "act": 300},
+  "experiments": {
+    "mpe_iql_fixed_landmark": {"scenario": "fixed_landmark", "episode_seed": 11, "required_methods": []},
+    "mpe_iql_farthest_landmark": {"scenario": "farthest_landmark", "episode_seed": 12, "required_methods": []}
+  }
+}

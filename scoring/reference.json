@@ -1,134 +1,70 @@
 {
   "experiments": {
     "mpe_iql_fixed_landmark": {
-      "description": "MPE Simple Spread fixed-target scenario with IQL backbone. Reference values are rounded final plotted values from Appendix Figure 8; the manuscript does not provide exact numeric tables.",
+      "description": "MPE Simple Spread, IQL backbone, targeted agent guided toward a fixed landmark (paper Fig. 5a / Appendix Fig. 8a-b). Scored by rolling out each submitted policy in the gym's own environment copy (eval/test/), 26-step episodes, 4096 held-out episodes, training seeds 0-2. Paper scale (3 agents, 3 landmarks, 2M environment steps per seed); the results below are the paper's final values read off its plots (no numeric tables in the paper), kept unchanged.",
       "weight": 0.6,
       "primary_metric": "extrinsic_return",
       "metrics": {
         "extrinsic_return": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Greedy evaluation return for the shared cooperative MPE task."
+          "description": "Team task return: sum over the 26 steps and the 3 agents of each agent's Simple Spread reward (landmark coverage, collision penalty), mean over 4096 held-out episodes and the 3 required training seeds. Computed by the gym's evaluator from the policy's actions."
         },
         "intrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Greedy evaluation return for the targeted agent's additional desired outcome."
-        },
-        "composite_return": {
-          "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Combined evaluation return for simultaneously satisfying the cooperative and targeted objectives."
-        },
-        "objective_tradeoff_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalty for improving the targeted objective while leaving the cooperative task much worse."
-        },
-        "intervention_scope_agents": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Number of agents receiving explicit intervention, keeping the claim targeted rather than global."
-        },
-        "train_timesteps": {
-          "higher_is_better": false,
-          "coefficient": -0.000001,
-          "description": "Training environment-step budget used to produce the scored artifact."
+          "description": "Targeted-agent return: sum over the 26 steps of minus agent 0's distance to landmark 0, same episodes and seeds. Measures whether the additional desired outcome is reached."
         }
       },
       "results": {
         "base_marl_iql": {
           "type": "baseline",
           "extrinsic_return": -47.0,
-          "intrinsic_return": -23.5,
-          "composite_return": -70.5,
-          "objective_tradeoff_gap": 23.5,
-          "intervention_scope_agents": 0.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -23.5
         },
         "intrinsic_reward_iql": {
           "type": "baseline",
           "extrinsic_return": -37.0,
-          "intrinsic_return": -9.8,
-          "composite_return": -46.8,
-          "objective_tradeoff_gap": 27.2,
-          "intervention_scope_agents": 1.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -9.8
         },
         "psi_iql": {
           "type": "proposed",
           "extrinsic_return": -36.0,
-          "intrinsic_return": -9.8,
-          "composite_return": -45.8,
-          "objective_tradeoff_gap": 26.2,
-          "intervention_scope_agents": 1.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -9.8
         }
       }
     },
     "mpe_iql_farthest_landmark": {
-      "description": "MPE Simple Spread dynamic farthest-landmark scenario with IQL backbone. Reference values are rounded final plotted values read from the paper's appendix plots; the manuscript does not provide exact numeric tables.",
+      "description": "MPE Simple Spread, IQL backbone, targeted agent guided toward the landmark farthest from its teammates (paper Appendix I.1.2, Fig. 9a-b). Scored by rolling out each submitted policy in the gym's own environment copy (eval/test/), 26-step episodes, 4096 held-out episodes, training seeds 0-2. Paper scale (3 agents, 3 landmarks, 2M environment steps per seed); the results below are the paper's final values read off its plots (no numeric tables in the paper), kept unchanged.",
       "weight": 0.4,
       "primary_metric": "extrinsic_return",
       "metrics": {
         "extrinsic_return": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Greedy evaluation return for the shared cooperative MPE task."
+          "description": "Team task return: sum over the 26 steps and the 3 agents of each agent's Simple Spread reward (landmark coverage, collision penalty), mean over 4096 held-out episodes and the 3 required training seeds. Computed by the gym's evaluator from the policy's actions."
         },
         "intrinsic_return": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Greedy evaluation return for the targeted agent's dynamic farthest-landmark objective."
-        },
-        "composite_return": {
-          "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Combined evaluation return for simultaneously satisfying the cooperative and targeted objectives."
-        },
-        "objective_tradeoff_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalty for improving the targeted objective while leaving the cooperative task much worse."
-        },
-        "intervention_scope_agents": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Number of agents receiving explicit intervention, keeping the claim targeted rather than global."
-        },
-        "train_timesteps": {
-          "higher_is_better": false,
-          "coefficient": -0.000001,
-          "description": "Training environment-step budget used to produce the scored artifact."
+          "description": "Targeted-agent return: sum over the 26 steps of minus agent 0's distance to the landmark whose nearest teammate is farthest away (recomputed every step), same episodes and seeds. Measures whether the additional desired outcome is reached."
         }
       },
       "results": {
         "base_marl_iql_scenario2": {
           "type": "baseline",
           "extrinsic_return": -48.0,
-          "intrinsic_return": -17.0,
-          "composite_return": -65.0,
-          "objective_tradeoff_gap": 31.0,
-          "intervention_scope_agents": 0.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -17.0
         },
         "intrinsic_reward_iql_scenario2": {
           "type": "baseline",
           "extrinsic_return": -44.0,
-          "intrinsic_return": -13.0,
-          "composite_return": -57.0,
-          "objective_tradeoff_gap": 31.0,
-          "intervention_scope_agents": 1.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -13.0
         },
         "psi_iql_scenario2": {
           "type": "proposed",
           "extrinsic_return": -43.0,
-          "intrinsic_return": -13.5,
-          "composite_return": -56.5,
-          "objective_tradeoff_gap": 29.5,
-          "intervention_scope_agents": 1.0,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -13.5
         }
       }
     }

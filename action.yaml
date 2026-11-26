@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit (resume 2): global-intervention brute force first, then PSI seeds 4-5, short-horizon shortcut, intrinsic-ablation seeds, 4M farthest-landmark; completed runs are skipped."
+notes: "Hardening: smoke checks (env equivalence, tiny trainings, evaluator end to end), then PSI + baselines at paper Table 2 settings (3 seeds x 2 scenarios), 0.5M and 2-grad-step variants, gym build and all shortcut cases through the new hidden test; optional 4M probe."

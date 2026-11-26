@@ -66,6 +66,9 @@ class IQLAgent(nn.Module):
     node_feature_dim: int
 
     if_augment_obs: bool = True
+    # False removes the pre-policy module (paper's "Intrinsic Reward" ablation and
+    # "Base MARL"): same agent RNN + GNN + Q head, no guidance pathway.
+    use_pre_policy: bool = True
 
     def setup(self):
 
@@ -78,12 +81,13 @@ class IQLAgent(nn.Module):
         )
 
         # Initialize PrePolicyNetwork
-        self.pre_policy_network = nn.vmap(PrePolicyRNN, in_axes=0, out_axes=0,
-                                          variable_axes={"params": 0},
-                                          split_rngs={"params": True})(
-            self.pre_policy_hidden_dim, self.pre_policy_output_dim,
-            self.init_scale, self.if_augment_obs,
-        )
+        if self.use_pre_policy:
+            self.pre_policy_network = nn.vmap(PrePolicyRNN, in_axes=0, out_axes=0,
+                                              variable_axes={"params": 0},
+                                              split_rngs={"params": True})(
+                self.pre_policy_hidden_dim, self.pre_policy_output_dim,
+                self.init_scale, self.if_augment_obs,
+            )
 
         self.mlp_gnn = nn.vmap(nn.Dense, in_axes=0, out_axes=0, variable_axes={"params": 0}, split_rngs={"params": 0})(
             features=14, kernel_init=orthogonal(self.init_scale)
@@ -104,6 +108,13 @@ class IQLAgent(nn.Module):
         original_obs = obs[..., :-1]  # remove last augmented feature.
 
         agent_hidden, agent_embedding = self.agent_rnn(agent_hidden, original_obs, dones)
+
+        if not self.use_pre_policy:
+            gnn_input = self.mlp_gnn(agent_embedding)
+            gnn_features = self.gnn(gnn_input)
+            q_value_input = jnp.concatenate([agent_embedding, gnn_features], axis=-1)
+            q_vals = self.q_value_mlp(q_value_input)
+            return agent_hidden, q_vals, pre_policy_hidden
 
         if self.if_augment_obs:
             pre_policy_obs = obs

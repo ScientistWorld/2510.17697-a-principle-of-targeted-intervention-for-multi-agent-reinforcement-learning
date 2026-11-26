@@ -234,3 +234,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# hardening sandboxes and partial training outputs
+redteam/hardening/work/
+redteam/hardening/build/episodes_*/
+*.partial/

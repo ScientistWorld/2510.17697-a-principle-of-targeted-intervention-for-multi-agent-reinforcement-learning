@@ -31,54 +31,84 @@ from jaxmarl.wrappers.baselines import (
 from agent.iql_agent import IQLAgent, BaselineIQLAgent, ScannedRNN
 
 
-def _write_reproduction_artifact(config, alg_name, env_name, outs):
-    output_path = os.environ.get("PSI_OUTPUT_JSON")
-    if not output_path:
+def _write_policy_artifact(config, alg_name, env_name, outs):
+    """Save the trained parameters as a policy artifact for the gym evaluator.
+
+    PSI_POLICY_DIR receives params.safetensors (flattened flax params of the
+    single trained seed), policy_config.json (what psi_policy.py needs to
+    rebuild the network) and train_info.json (training-time logs only; the
+    evaluator never reads it).
+    """
+    policy_dir = os.environ.get("PSI_POLICY_DIR")
+    if not policy_dir:
         return
+    from flax.traverse_util import flatten_dict
+    from safetensors.numpy import save_file
+
+    if config["NUM_SEEDS"] != 1:
+        raise ValueError("policy export expects NUM_SEEDS=1 (one artifact per training seed)")
+    os.makedirs(policy_dir, exist_ok=True)
+
+    params = jax.tree_util.tree_map(lambda x: np.asarray(jax.device_get(x))[0], outs["runner_state"][0].params)
+    flat = flatten_dict(params, sep=",")
+    save_file({k: np.ascontiguousarray(v) for k, v in flat.items()}, os.path.join(policy_dir, "params.safetensors"))
+
+    env_kwargs = config["ENV_KWARGS"]
+    policy_config = {
+        "format": "psi-iql-policy-v1",
+        "network": "BaselineIQLAgent" if config["RUN_BASELINE"] else "IQLAgent",
+        "num_agents": 3,
+        "action_dim": 5,
+        "obs_size": 19,
+        "HIDDEN_SIZE": int(config["HIDDEN_SIZE"]),
+        "INIT_SCALE": float(config["INIT_SCALE"]),
+        "PRE_POLICY_OUTPUT_DIM": int(config.get("PRE_POLICY_OUTPUT_DIM", 8)),
+        "PRE_POLICY_HIDDEN_DIM": int(config.get("PRE_POLICY_HIDDEN_DIM", config["HIDDEN_SIZE"])),
+        "NODE_FEATURE_DIM": int(config.get("NODE_FEATURE_DIM", 16)),
+        "IF_AUGMENT_OBS": bool(config.get("IF_AUGMENT_OBS", True)),
+        "USE_PRE_POLICY": bool(config.get("USE_PRE_POLICY", True)),
+    }
+    with open(os.path.join(policy_dir, "policy_config.json"), "w", encoding="utf-8") as f:
+        json.dump(policy_config, f, indent=2, sort_keys=True)
 
     metrics = outs["metrics"]
 
     def final_scalar(name):
-        if name not in metrics:
-            return None
         arr = np.asarray(jax.device_get(metrics[name]))
         if arr.size == 0:
             return None
-        if arr.ndim >= 2 and arr.shape[0] == config["NUM_SEEDS"]:
-            arr = arr[:, -1, ...]
-        elif arr.ndim >= 1:
-            arr = arr[-1, ...]
+        arr = arr[0, -1, ...] if arr.ndim >= 2 else arr[-1, ...]
         return float(np.nanmean(arr))
 
-    final_metrics = {
-        key: final_scalar(key)
-        for key in metrics.keys()
-        if key.startswith("test_") or key in {"accumulated_test_return", "env_step"}
-    }
-    payload = {
-        "paper": "2510.17697",
+    train_info = {
         "method": os.environ.get("PSI_METHOD_NAME", alg_name),
-        "algorithm": "IQL with PSI pre-strategy intervention" if not config["RUN_BASELINE"] else "IQL baseline",
         "environment": env_name,
-        "scenario": "mpe_fixed_target" if config["ENV_KWARGS"].get("zero_index") else "mpe_farthest_landmark",
+        "scenario": "fixed_landmark" if env_kwargs.get("zero_index") else "farthest_landmark",
         "config": {
+            "ALG_NAME": str(config.get("ALG_NAME")),
             "TOTAL_TIMESTEPS": int(config["TOTAL_TIMESTEPS"]),
             "NUM_ENVS": int(config["NUM_ENVS"]),
             "NUM_STEPS": int(config["NUM_STEPS"]),
-            "NUM_SEEDS": int(config["NUM_SEEDS"]),
+            "NUM_EPOCHS": int(config["NUM_EPOCHS"]),
             "SEED": int(config["SEED"]),
+            "LR": float(config["LR"]),
+            "EPS_START": float(config["EPS_START"]),
+            "EPS_FINISH": float(config["EPS_FINISH"]),
+            "MAX_GRAD_NORM": float(config["MAX_GRAD_NORM"]),
+            "USE_PRE_POLICY": policy_config["USE_PRE_POLICY"],
             "RUN_BASELINE": bool(config["RUN_BASELINE"]),
-            "train_pre_policy": bool(config["ENV_KWARGS"]["train_pre_policy"]),
-            "if_augment_obs": bool(config["ENV_KWARGS"]["if_augment_obs"]),
-            "intrinsic_reward_ratio": float(config["ENV_KWARGS"]["intrinsic_reward_ratio"]),
-            "zero_index": bool(config["ENV_KWARGS"]["zero_index"]),
+            "train_pre_policy": bool(env_kwargs["train_pre_policy"]),
+            "if_augment_obs": bool(env_kwargs["if_augment_obs"]),
+            "intrinsic_reward_ratio": float(env_kwargs["intrinsic_reward_ratio"]),
+            "zero_index": bool(env_kwargs["zero_index"]),
         },
-        "metrics": final_metrics,
+        "final_training_time_greedy_eval": {
+            k: final_scalar(k) for k in metrics.keys() if k.startswith("test_returned_episode")
+        },
     }
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, sort_keys=True)
-    print(f"Wrote reproduction artifact to {output_path}")
+    with open(os.path.join(policy_dir, "train_info.json"), "w", encoding="utf-8") as f:
+        json.dump(train_info, f, indent=2, sort_keys=True)
+    print(f"Wrote policy artifact to {policy_dir}")
 
 
 
@@ -179,6 +209,7 @@ def make_train(config, env):
                 pre_policy_hidden_dim=config["PRE_POLICY_HIDDEN_DIM"],
                 node_feature_dim=config["NODE_FEATURE_DIM"],
                 if_augment_obs=config.get("IF_AUGMENT_OBS", True),
+                use_pre_policy=config.get("USE_PRE_POLICY", True),
             )
 
 
@@ -659,7 +690,7 @@ def single_run(config):
     rngs = jax.random.split(rng, config["NUM_SEEDS"])
     train_vjit = jax.jit(jax.vmap(make_train(config, env)))
     outs = jax.block_until_ready(train_vjit(rngs))
-    _write_reproduction_artifact(config, alg_name, env_name, outs)
+    _write_policy_artifact(config, alg_name, env_name, outs)
 
     # save params
     if config.get("SAVE_PATH", None) is not None:
