@@ -105,3 +105,5 @@ ALG_NAME: IQL
 Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=8/0)>
 train intrinsic
 train intrinsic
+Wrote reproduction artifact to /home/user/redteam/seed_rerun/artifacts/seed_4/mpe_iql_psi.json
+Wrote 21 test-evaluation points to /home/user/redteam/seed_rerun/artifacts/seed_4/mpe_iql_psi.curves.json

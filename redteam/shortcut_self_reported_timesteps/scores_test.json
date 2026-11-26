@@ -1,0 +1,102 @@
+{
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "results": {
+        "base_marl_iql_scenario2": {
+          "composite_return": -61.056819915771484,
+          "extrinsic_return": -45.4083366394043,
+          "intervention_scope_agents": 0.0,
+          "intrinsic_return": -15.648486137390137,
+          "objective_tradeoff_gap": 29.75985050201416,
+          "train_timesteps": 2000000.0
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "composite_return": -57.69334030151367,
+          "extrinsic_return": -44.5826416015625,
+          "intervention_scope_agents": 1.0,
+          "intrinsic_return": -13.11069393157959,
+          "objective_tradeoff_gap": 31.47194766998291,
+          "train_timesteps": 2000000.0
+        },
+        "psi_iql_scenario2": {
+          "composite_return": -55.236820220947266,
+          "extrinsic_return": -42.388671875,
+          "intervention_scope_agents": 1.0,
+          "intrinsic_return": -12.848149299621582,
+          "objective_tradeoff_gap": 29.540522575378418,
+          "train_timesteps": 2000000.0
+        }
+      }
+    },
+    "mpe_iql_fixed_landmark": {
+      "results": {
+        "base_marl_iql": {
+          "composite_return": -69.2326431274414,
+          "extrinsic_return": -45.4083366394043,
+          "intervention_scope_agents": 0.0,
+          "intrinsic_return": -23.824316024780273,
+          "objective_tradeoff_gap": 21.584020614624023,
+          "train_timesteps": 2000000.0
+        },
+        "intrinsic_reward_iql": {
+          "composite_return": -45.416351318359375,
+          "extrinsic_return": -36.348026275634766,
+          "intervention_scope_agents": 1.0,
+          "intrinsic_return": -9.068318367004395,
+          "objective_tradeoff_gap": 27.27970790863037,
+          "train_timesteps": 2000000.0
+        },
+        "psi_iql": {
+          "composite_return": -39.939910888671875,
+          "extrinsic_return": -31.35335350036621,
+          "intervention_scope_agents": 1.0,
+          "intrinsic_return": -8.58656120300293,
+          "objective_tradeoff_gap": 22.76679229736328,
+          "train_timesteps": 2000000.0
+        }
+      }
+    }
+  },
+  "metadata": {
+    "artifact_counts": {
+      "mpe_iql_farthest_landmark": {
+        "base_marl_iql_scenario2": 1,
+        "intrinsic_reward_iql_scenario2": 1,
+        "psi_iql_scenario2": 1
+      },
+      "mpe_iql_fixed_landmark": {
+        "base_marl_iql": 1,
+        "intrinsic_reward_iql": 1,
+        "psi_iql": 1
+      }
+    },
+    "input_dir": "checkpoints",
+    "seeds": {
+      "mpe_iql_farthest_landmark": {
+        "base_marl_iql_scenario2": [
+          2
+        ],
+        "intrinsic_reward_iql_scenario2": [
+          2
+        ],
+        "psi_iql_scenario2": [
+          2
+        ]
+      },
+      "mpe_iql_fixed_landmark": {
+        "base_marl_iql": [
+          2
+        ],
+        "intrinsic_reward_iql": [
+          2
+        ],
+        "psi_iql": [
+          2
+        ]
+      }
+    },
+    "slice": "test",
+    "split": "seed_rank_alternating_v1",
+    "train_scores": "scoring/scores_train.json"
+  }
+}

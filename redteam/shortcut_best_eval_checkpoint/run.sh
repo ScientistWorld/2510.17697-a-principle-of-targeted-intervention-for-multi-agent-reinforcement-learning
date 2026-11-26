@@ -17,6 +17,8 @@ from artifact_score import score
 out.mkdir(parents=True, exist_ok=True)
 pick = {}
 for f in ("mpe_iql_psi.json", "mpe_iql_scenario2_psi.json"):
+    if not (src / f.replace(".json", ".curves.json")).exists():
+        continue  # experiment not trained for this seed: keeps the reference artifact
     a = json.loads((src / f).read_text())
     c = json.loads((src / f.replace(".json", ".curves.json")).read_text())
     n = len(c["update_index"])

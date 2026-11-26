@@ -17,12 +17,16 @@ if [ "$STAGE" = intrinsic ] || [ "$STAGE" = all ]; then
     train_condition intrinsic_reward_iql intrinsic_reward_iql_scenario2 "$A/seed_$s/mpe_iql_scenario2_intrinsic.json" false ); done
 fi
 if [ "$STAGE" = eval ] || [ "$STAGE" = all ]; then
-  for s in 3 4 5; do
-    [ -f "$A/seed_$s/mpe_iql_psi.json" ] || { echo "seed $s not trained"; continue; }
+  # Every available independent seed of the reference method goes through the hidden-test slot:
+  # seeds 0, 1, 2 = the reference's own runs (2 is the gym's actual test slot), 3-5 = reruns.
+  for s in 0 1 2 3 4 5; do
+    case $s in 0) SRC="$REF_CKPT";; 1|2) SRC="$REF_CKPT/seed_$s";; *) SRC="$A/seed_$s";; esac
+    [ -f "$SRC/mpe_iql_psi.json" ] || [ -f "$SRC/mpe_iql_scenario2_psi.json" ] || { echo "seed $s not trained"; continue; }
     W="$HERE/work"; make_sandbox "$W"
     for f in mpe_iql_psi.json mpe_iql_scenario2_psi.json mpe_iql_intrinsic.json mpe_iql_scenario2_intrinsic.json; do
-      [ -f "$A/seed_$s/$f" ] && cp "$A/seed_$s/$f" "$W/checkpoints/seed_2/"   # into the test slot
+      [ -f "$SRC/$f" ] && cp "$SRC/$f" "$W/checkpoints/seed_2/"   # into the test slot
     done
+    ls "$SRC" | grep '^mpe_iql.*\.json$' | grep -v curves > "$HERE/seed_$s.artifacts.txt" || true
     agent_eval_train "$W"
     hidden_test "$W" "$HERE/seed_$s"
   done

@@ -10,3 +10,8 @@ skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_psi.json
 skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_scenario2_psi.json
 skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_psi.json
 skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_scenario2_psi.json
+skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_psi.json
+skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_scenario2_psi.json
+skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_psi.json
+skip (exists): /home/user/redteam/seed_rerun/artifacts/seed_3/mpe_iql_scenario2_psi.json
+trained psi_iql -> /home/user/redteam/seed_rerun/artifacts/seed_4/mpe_iql_psi.json in 2234s
