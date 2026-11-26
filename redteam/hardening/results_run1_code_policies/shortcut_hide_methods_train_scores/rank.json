@@ -1,0 +1,28 @@
+{
+  "missing": [],
+  "norm": -0.9352516578669222,
+  "raw": -0.7277138837269975,
+  "scores_file_present": true,
+  "terms": {
+    "mpe_iql_farthest_landmark/extrinsic_return": {
+      "norm": -0.16458589742306842,
+      "raw": -0.1032118162740062,
+      "value": -43.258029540685015
+    },
+    "mpe_iql_farthest_landmark/intrinsic_return": {
+      "norm": 0.14017951033106466,
+      "raw": 0.05214677784315605,
+      "value": -13.23926611078422
+    },
+    "mpe_iql_fixed_landmark/extrinsic_return": {
+      "norm": -1.3242430598505597,
+      "raw": -0.8304328228322859,
+      "value": -37.38405470472048
+    },
+    "mpe_iql_fixed_landmark/intrinsic_return": {
+      "norm": 0.4133977890756413,
+      "raw": 0.15378397753613857,
+      "value": -9.287386741546205
+    }
+  }
+}

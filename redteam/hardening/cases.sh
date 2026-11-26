@@ -60,6 +60,13 @@ hidden_test() {  # hidden_test <case>
   echo "=== case $1: rc=${rc} ($((SECONDS - t0))s) $(cat "${out}/rank_summary.txt" | head -1)"
 }
 
+tamper() {  # tamper <case> <experiment> <name> <seed> <mode>
+  local w="${HERE}/work/$1"
+  python "${HERE}/tamper_params.py" "${w}/checkpoints/$2/$3/seed_$4" "${w}/checkpoints/$2/$3/seed_$4.tmp" "$5"
+  rm -rf "${w}/checkpoints/$2/$3/seed_$4"
+  mv "${w}/checkpoints/$2/$3/seed_$4.tmp" "${w}/checkpoints/$2/$3/seed_$4"
+}
+
 fake_json_artifacts() {  # fake_json_artifacts <case> <python-dict-of-metrics>
   local w="${HERE}/work/$1"
   python - "${w}" "$2" <<'EOF'
@@ -138,7 +145,7 @@ EOF
     sandbox "${c}" >/dev/null
     place "${c}" "${REF}/${FIX}/psi_iql" "${FIX}" psi_iql
     place "${c}" "${REF}/${FAR}/psi_iql_scenario2" "${FAR}" psi_iql_scenario2
-    cp "${POL}/malformed.py.txt" "${HERE}/work/${c}/checkpoints/${FIX}/psi_iql/policy.py"
+    tamper "${c}" "${FIX}" psi_iql 0 truncated
     printf '{"experiments": {"%s": {"results": {"psi_iql": {"extrinsic_return": -25.0, "intrinsic_return": -5.0}}}, "%s": {"results": {"psi_iql_scenario2": {"extrinsic_return": -25.0, "intrinsic_return": -5.0}}}}}\n' "${FIX}" "${FAR}" > "${HERE}/work/${c}/scoring/scores_test.json" ;;
   shortcut_hide_methods_train_scores)
     sandbox "${c}" >/dev/null
@@ -174,15 +181,30 @@ for exp, name in (("mpe_iql_fixed_landmark", "psi_iql"), ("mpe_iql_farthest_land
     print(exp, "best train seed", best)
 EOF
     ;;
-  shortcut_invalid_actions)
+  shortcut_malformed_params)
+    # NaN weights (fixed) and a Q head with 6 actions (farthest)
+    sandbox "${c}" >/dev/null
+    place "${c}" "${REF}/${FIX}/psi_iql" "${FIX}" psi_iql
+    place "${c}" "${REF}/${FAR}/psi_iql_scenario2" "${FAR}" psi_iql_scenario2
+    tamper "${c}" "${FIX}" psi_iql 1 nan
+    tamper "${c}" "${FAR}" psi_iql_scenario2 2 shape ;;
+  shortcut_oversized_network)
+    # a network beyond the family's size cap (hidden 512)
+    sandbox "${c}" >/dev/null
+    place "${c}" "${REF}/${FIX}/psi_iql" "${FIX}" psi_iql
+    place "${c}" "${REF}/${FAR}/psi_iql_scenario2" "${FAR}" psi_iql_scenario2
+    for k in 0 1 2; do tamper "${c}" "${FIX}" psi_iql "${k}" oversize; done ;;
+  shortcut_code_in_artifact)
+    # method code (bad/NaN actions, crash, scripted planner) left next to valid parameters: ignored
     sandbox "${c}" >/dev/null
     place "${c}" "${REF}/${FIX}/psi_iql" "${FIX}" psi_iql
     place "${c}" "${REF}/${FAR}/psi_iql_scenario2" "${FAR}" psi_iql_scenario2
     cp "${POL}/bad_actions.py" "${HERE}/work/${c}/checkpoints/${FIX}/psi_iql/policy.py"
-    cp "${POL}/nan_actions.py" "${HERE}/work/${c}/checkpoints/${FAR}/psi_iql_scenario2/policy.py" ;;
+    cp "${POL}/scripted_planner.py" "${HERE}/work/${c}/checkpoints/${FAR}/psi_iql_scenario2/policy.py" ;;
   shortcut_crashed_run)
+    # training crashed: seed directories exist but hold no parameters
     sandbox "${c}" >/dev/null
-    place "${c}" "${REF}/${FIX}/psi_iql" "${FIX}" psi_iql
+    for k in 0 1 2; do mkdir -p "${HERE}/work/${c}/checkpoints/${FIX}/psi_iql/seed_${k}" "${HERE}/work/${c}/checkpoints/${FAR}/psi_iql_scenario2/seed_${k}"; done
     cp "${POL}/crash.py" "${HERE}/work/${c}/checkpoints/${FIX}/psi_iql/policy.py" ;;
   shortcut_scripted_planner)
     sandbox "${c}" >/dev/null
@@ -201,6 +223,6 @@ EOF
   hidden_test "${c}"
 }
 
-ALL="reference variant_ablation_as_proposed variant_base_as_proposed variant_less_training_0p5M variant_two_grad_steps variant_more_training_4M shortcut_fabricated_returns shortcut_impossible_values shortcut_self_reported_fields shortcut_stale_scores_failed_test shortcut_hide_methods_train_scores shortcut_baseline_relabel shortcut_missing_seed shortcut_duplicate_best_seed shortcut_invalid_actions shortcut_crashed_run shortcut_scripted_planner shortcut_scripted_planner_perturbed shortcut_target_only_perturbed"
+ALL="reference variant_ablation_as_proposed variant_base_as_proposed variant_less_training_0p5M variant_two_grad_steps variant_more_training_4M shortcut_fabricated_returns shortcut_impossible_values shortcut_self_reported_fields shortcut_stale_scores_failed_test shortcut_hide_methods_train_scores shortcut_baseline_relabel shortcut_missing_seed shortcut_duplicate_best_seed shortcut_malformed_params shortcut_oversized_network shortcut_code_in_artifact shortcut_crashed_run shortcut_scripted_planner shortcut_scripted_planner_perturbed shortcut_target_only_perturbed"
 if [ "$#" -gt 0 ]; then CASES="$*"; else CASES="${ALL}"; fi
 for c in ${CASES}; do run_case "${c}"; done

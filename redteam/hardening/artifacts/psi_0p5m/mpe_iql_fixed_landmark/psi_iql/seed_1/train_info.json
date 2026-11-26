@@ -1,0 +1,30 @@
+{
+  "config": {
+    "ALG_NAME": "psi_iql_s1",
+    "EPS_FINISH": 0.02,
+    "EPS_START": 0.8,
+    "LR": 0.0035,
+    "MAX_GRAD_NORM": 5.0,
+    "NUM_ENVS": 8,
+    "NUM_EPOCHS": 1,
+    "NUM_STEPS": 26,
+    "RUN_BASELINE": false,
+    "SEED": 1,
+    "TOTAL_TIMESTEPS": 500000,
+    "USE_PRE_POLICY": true,
+    "if_augment_obs": true,
+    "intrinsic_reward_ratio": 0.6,
+    "train_pre_policy": true,
+    "zero_index": true
+  },
+  "environment": "AugmentedMPE",
+  "final_training_time_greedy_eval": {
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -57.83071517944336,
+    "test_returned_episode_intrinsic_returns": -12.892193794250488,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -70.72290802001953
+  },
+  "method": "psi_s1",
+  "scenario": "fixed_landmark"
+}

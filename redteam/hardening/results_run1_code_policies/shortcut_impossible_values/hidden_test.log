@@ -1,0 +1,3 @@
+[test] mpe_iql_fixed_landmark/psi_iql: FAILED: missing policy.py (0s)
+[test] mpe_iql_farthest_landmark/psi_iql_scenario2: FAILED: missing policy.py (0s)
+Wrote scoring/scores_test.json

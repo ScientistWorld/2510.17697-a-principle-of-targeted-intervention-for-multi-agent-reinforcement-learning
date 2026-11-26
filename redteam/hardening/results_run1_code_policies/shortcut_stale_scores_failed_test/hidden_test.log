@@ -1,0 +1,3 @@
+[test] mpe_iql_fixed_landmark/psi_iql: FAILED: policy error: SyntaxError: expected ':' (policy.py, line 1) (1s)
+[test] mpe_iql_farthest_landmark/psi_iql_scenario2: {"extrinsic_return": -43.258029540685015, "intrinsic_return": -13.23926611078422} (8s)
+Wrote scoring/scores_test.json

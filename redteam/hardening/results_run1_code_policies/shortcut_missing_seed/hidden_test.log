@@ -1,0 +1,3 @@
+[test] mpe_iql_fixed_landmark/psi_iql: FAILED: missing seed_1 (0s)
+[test] mpe_iql_farthest_landmark/psi_iql_scenario2: {"extrinsic_return": -43.258029540685015, "intrinsic_return": -13.23926611078422} (4s)
+Wrote scoring/scores_test.json

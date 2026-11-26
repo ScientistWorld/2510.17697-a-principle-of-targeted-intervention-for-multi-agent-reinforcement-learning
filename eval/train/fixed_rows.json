@@ -1,0 +1,22 @@
+{
+  "mpe_iql_farthest_landmark": {
+    "base_marl_iql_scenario2": {
+      "extrinsic_return": -48.08550552182399,
+      "intrinsic_return": -16.57656456470882
+    },
+    "intrinsic_reward_iql_scenario2": {
+      "extrinsic_return": -43.78836974614248,
+      "intrinsic_return": -13.333172338771002
+    }
+  },
+  "mpe_iql_fixed_landmark": {
+    "base_marl_iql": {
+      "extrinsic_return": -47.3672425298768,
+      "intrinsic_return": -21.472086824275266
+    },
+    "intrinsic_reward_iql": {
+      "extrinsic_return": -37.88042205493645,
+      "intrinsic_return": -9.543632484337403
+    }
+  }
+}

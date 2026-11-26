@@ -1,0 +1,37 @@
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=3/0)>
+---------------
+farthest landmark
+---------------
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=3/0)>
+{
+  "fixed_landmark": {
+    "obs": 8.821487426757812e-05,
+    "pos": 3.1956502511976126e-05,
+    "ext": 2.8467285390743058e-05,
+    "int": 2.83936385858663e-05,
+    "ext_entries_off": 0,
+    "done_after_26": true
+  },
+  "farthest_landmark": {
+    "obs": 8.821487426757812e-05,
+    "pos": 3.1956502511976126e-05,
+    "ext": 2.8467285390743058e-05,
+    "int": 1.75800049599939e-05,
+    "ext_entries_off": 0,
+    "done_after_26": true
+  }
+}

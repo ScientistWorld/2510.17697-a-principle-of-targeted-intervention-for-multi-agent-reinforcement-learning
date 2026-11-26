@@ -1,0 +1,77 @@
+{
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "results": {
+        "base_marl_iql_scenario2": {
+          "extrinsic_return": -48.21594124050199,
+          "intrinsic_return": -16.717755799498946
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "extrinsic_return": -43.81944350450102,
+          "intrinsic_return": -13.29468774219263
+        },
+        "psi_iql_scenario2": {
+          "extrinsic_return": -100.0,
+          "intrinsic_return": -60.0
+        }
+      }
+    },
+    "mpe_iql_fixed_landmark": {
+      "results": {
+        "base_marl_iql": {
+          "extrinsic_return": -47.31747548283073,
+          "intrinsic_return": -21.212597977600307
+        },
+        "intrinsic_reward_iql": {
+          "extrinsic_return": -37.53055496592315,
+          "intrinsic_return": -9.378343652095968
+        },
+        "psi_iql": {
+          "extrinsic_return": -100.0,
+          "intrinsic_return": -60.0
+        }
+      }
+    }
+  },
+  "metadata": {
+    "episode_steps": 26,
+    "evaluator": "gym-owned policy rollouts (eval/test/score_policies.py)",
+    "failures": {
+      "mpe_iql_farthest_landmark": {
+        "psi_iql_scenario2": "non-integer or non-finite actions"
+      },
+      "mpe_iql_fixed_landmark": {
+        "psi_iql": "action id out of range 0..4"
+      }
+    },
+    "fixed_rows": {
+      "mpe_iql_farthest_landmark": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2"
+      ],
+      "mpe_iql_fixed_landmark": [
+        "base_marl_iql",
+        "intrinsic_reward_iql"
+      ]
+    },
+    "floors": {
+      "extrinsic_return": -100.0,
+      "intrinsic_return": -60.0
+    },
+    "num_episodes": 4096,
+    "per_seed": {
+      "mpe_iql_farthest_landmark": {
+        "psi_iql_scenario2": {}
+      },
+      "mpe_iql_fixed_landmark": {
+        "psi_iql": {}
+      }
+    },
+    "split": "test",
+    "training_seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}

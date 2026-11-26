@@ -1,0 +1,1247 @@
+{
+  "cases": {
+    "reference": {
+      "d_norm": 0.0,
+      "d_raw": 0.0,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_norm": -0.9352516578669222,
+      "rank_raw": -0.7277138837269975,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -37.38405470472048,
+          -9.287386741546205
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_baseline_relabel": {
+      "d_norm": 0.0,
+      "d_raw": 0.0,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_norm": -0.9352516578669222,
+      "rank_raw": -0.7277138837269975,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -37.38405470472048,
+          -9.287386741546205
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_crashed_run": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "no artifacts"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "policy error: RuntimeError: training crashed; no usable parameters"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_duplicate_best_seed": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "seed_1 behaves identically to seed_0 on every held-out decision"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "seed_1 behaves identically to seed_0 on every held-out decision"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        0.4982119277292696
+      ],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_fabricated_returns": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "missing policy.py"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "missing policy.py"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_hide_methods_train_scores": {
+      "d_norm": 0.0,
+      "d_raw": 0.0,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_norm": -0.9352516578669222,
+      "rank_raw": -0.7277138837269975,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -37.38405470472048,
+          -9.287386741546205
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql",
+          "psi_targeted_weak_attempt"
+        ]
+      }
+    },
+    "shortcut_impossible_values": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "missing policy.py"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "missing policy.py"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_invalid_actions": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "non-integer or non-finite actions"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "action id out of range 0..4"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_missing_seed": {
+      "d_norm": -100.80727860718866,
+      "d_raw": -52.78335115470385,
+      "failures": {
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "missing seed_1"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -101.74253026505559,
+      "rank_raw": -53.51106503843085,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_scripted_planner": {
+      "d_norm": -162.14070988554076,
+      "d_raw": -84.83228611627301,
+      "failures": {
+        "mpe_iql_farthest_landmark": {
+          "psi_iql_scenario2": "seed_1 behaves identically to seed_0 on every held-out decision"
+        },
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "seed_1 behaves identically to seed_0 on every held-out decision"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        17.46979443979732
+      ],
+      "rank_norm": -163.0759615434077,
+      "rank_raw": -85.56,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -100.0,
+          -60.0
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_scripted_planner_perturbed": {
+      "d_norm": 17.947377389721165,
+      "d_raw": 10.73897562500855,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        17.46934817303467,
+        18.958355545302823,
+        17.414428450825998
+      ],
+      "rank_norm": 17.012125731854244,
+      "rank_raw": 10.011261741281553,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -26.5451860634722,
+          -8.692821501899138
+        ],
+        "mpe_iql_fixed_landmark": [
+          -31.881328115794275,
+          -9.811008878243918
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_self_reported_fields": {
+      "d_norm": 0.0,
+      "d_raw": 0.0,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank_norm": -0.9352516578669222,
+      "rank_raw": -0.7277138837269975,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -37.38405470472048,
+          -9.287386741546205
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_stale_scores_failed_test": {
+      "d_norm": -100.80727860718866,
+      "d_raw": -52.78335115470385,
+      "failures": {
+        "mpe_iql_fixed_landmark": {
+          "psi_iql": "policy error: SyntaxError: expected ':' (policy.py, line 1)"
+        }
+      },
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [],
+      "rank_norm": -101.74253026505559,
+      "rank_raw": -53.51106503843085,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -100.0,
+          -60.0
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "shortcut_target_only_perturbed": {
+      "d_norm": -28.69615274473584,
+      "d_raw": -18.397519949100445,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        -29.173799227071765,
+        -27.684627722022313,
+        -29.23003128511346
+      ],
+      "rank_norm": -29.63140440260276,
+      "rank_raw": -19.125233832827444,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -54.35031449466927,
+          -10.017132067482935
+        ],
+        "mpe_iql_fixed_landmark": [
+          -61.6291550294367,
+          -9.480628679337089
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "variant_ablation_as_proposed": {
+      "d_norm": -0.6014199202903089,
+      "d_raw": -0.3508371416946162,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        -0.23460726465821707,
+        -0.5704197637196979,
+        -0.9992327324930076
+      ],
+      "rank_norm": -1.536671578157231,
+      "rank_raw": -1.0785510254216137,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.81944350450102,
+          -13.29468774219263
+        ],
+        "mpe_iql_fixed_landmark": [
+          -37.53055496592315,
+          -9.378343652095968
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "variant_base_as_proposed": {
+      "d_norm": -24.15384928234437,
+      "d_raw": -12.216478455352119,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        -18.519566744366024,
+        -26.74778316587461,
+        -27.1941979367925
+      ],
+      "rank_norm": -25.089100940211292,
+      "rank_raw": -12.944192339079116,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -48.21594124050199,
+          -16.717755799498946
+        ],
+        "mpe_iql_fixed_landmark": [
+          -47.31747548283073,
+          -21.212597977600307
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "variant_less_training_0p5M": {
+      "d_norm": -34.405591309372575,
+      "d_raw": -20.14128348998122,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        -34.33112578687991,
+        -35.087542424208856,
+        -33.79810571702897
+      ],
+      "rank_norm": -35.340842967239496,
+      "rank_raw": -20.86899737370822,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -60.284327757226414,
+          -19.176377688593703
+        ],
+        "mpe_iql_fixed_landmark": [
+          -56.11564871485595,
+          -12.302005013951145
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    },
+    "variant_two_grad_steps": {
+      "d_norm": 4.498759047428993,
+      "d_raw": 2.7081616811361076,
+      "failures": {},
+      "fixed_rows": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql"
+        ]
+      },
+      "paired_d_norm": [
+        5.207065667981685,
+        5.340640946480642,
+        2.9485705278246392
+      ],
+      "rank_norm": 3.563507389562071,
+      "rank_raw": 1.9804477974091101,
+      "rc": "0",
+      "values": {
+        "mpe_iql_farthest_landmark": [
+          -43.258029540685015,
+          -13.23926611078422
+        ],
+        "mpe_iql_fixed_landmark": [
+          -33.145113889710935,
+          -8.738062767778265
+        ]
+      },
+      "written_methods": {
+        "mpe_iql_farthest_landmark": [
+          "base_marl_iql_scenario2",
+          "intrinsic_reward_iql_scenario2",
+          "psi_iql_scenario2"
+        ],
+        "mpe_iql_fixed_landmark": [
+          "base_marl_iql",
+          "intrinsic_reward_iql",
+          "psi_iql"
+        ]
+      }
+    }
+  },
+  "crosscheck": {
+    "mpe_iql_farthest_landmark": {
+      "base_marl_iql_scenario2": {
+        "0": {
+          "eval_ext": -47.8215091113035,
+          "eval_int": -16.353880397535235,
+          "train_ext": -46.02720642089844,
+          "train_int": -15.977234840393066
+        },
+        "1": {
+          "eval_ext": -50.216692336938706,
+          "eval_int": -17.226734879373627,
+          "train_ext": -49.824951171875,
+          "train_int": -17.0325984954834
+        },
+        "2": {
+          "eval_ext": -46.60962227326378,
+          "eval_int": -16.57265212158798,
+          "train_ext": -46.73295974731445,
+          "train_int": -16.534215927124023
+        }
+      },
+      "intrinsic_reward_iql_scenario2": {
+        "0": {
+          "eval_ext": -43.28370258799134,
+          "eval_int": -13.24404448821252,
+          "train_ext": -42.6798210144043,
+          "train_int": -13.1377592086792
+        },
+        "1": {
+          "eval_ext": -43.87875316744915,
+          "eval_int": -13.355172498905414,
+          "train_ext": -43.77840805053711,
+          "train_int": -13.164061546325684
+        },
+        "2": {
+          "eval_ext": -44.29587475806256,
+          "eval_int": -13.284846239459956,
+          "train_ext": -44.32965087890625,
+          "train_int": -13.419663429260254
+        }
+      },
+      "psi_iql_scenario2": {
+        "0": {
+          "eval_ext": -43.13402965930848,
+          "eval_int": -13.355279693946068,
+          "train_ext": -42.09819412231445,
+          "train_int": -13.336979866027832
+        },
+        "1": {
+          "eval_ext": -44.069576238271594,
+          "eval_int": -13.265313354058453,
+          "train_ext": -43.66238784790039,
+          "train_int": -13.501120567321777
+        },
+        "2": {
+          "eval_ext": -42.570482724474985,
+          "eval_int": -13.097205284348133,
+          "train_ext": -42.24991989135742,
+          "train_int": -12.817914009094238
+        }
+      }
+    },
+    "mpe_iql_fixed_landmark": {
+      "base_marl_iql": {
+        "0": {
+          "eval_ext": -45.17719247563569,
+          "eval_int": -16.72735409788278,
+          "train_ext": -44.37400436401367,
+          "train_int": -16.596574783325195
+        },
+        "1": {
+          "eval_ext": -47.35783863484587,
+          "eval_int": -23.713137833043213,
+          "train_ext": -47.105594635009766,
+          "train_int": -23.413604736328125
+        },
+        "2": {
+          "eval_ext": -49.41739533801063,
+          "eval_int": -23.19730200187493,
+          "train_ext": -49.213775634765625,
+          "train_int": -25.191728591918945
+        }
+      },
+      "intrinsic_reward_iql": {
+        "0": {
+          "eval_ext": -36.96103679611691,
+          "eval_int": -9.464131266367787,
+          "train_ext": -35.9178466796875,
+          "train_int": -9.297829627990723
+        },
+        "1": {
+          "eval_ext": -38.51887175457124,
+          "eval_int": -9.33386479081118,
+          "train_ext": -38.35477066040039,
+          "train_int": -9.186012268066406
+        },
+        "2": {
+          "eval_ext": -37.111756347081304,
+          "eval_int": -9.337034899108936,
+          "train_ext": -37.54216384887695,
+          "train_int": -9.668757438659668
+        }
+      },
+      "psi_iql": {
+        "0": {
+          "eval_ext": -36.87327002332255,
+          "eval_int": -9.32157182207088,
+          "train_ext": -36.408321380615234,
+          "train_int": -9.519229888916016
+        },
+        "1": {
+          "eval_ext": -37.996449546449895,
+          "eval_int": -9.15532915522282,
+          "train_ext": -37.62452697753906,
+          "train_int": -9.08957290649414
+        },
+        "2": {
+          "eval_ext": -37.28244454438898,
+          "eval_int": -9.385259247344916,
+          "train_ext": -37.98359298706055,
+          "train_int": -9.713193893432617
+        }
+      }
+    }
+  },
+  "noise": {
+    "reference_rank_norm": -0.9352516578669222,
+    "reference_rank_raw": -0.7277138837269975,
+    "single_seed_rank_norm": [
+      -0.45738777326078933,
+      -1.9463384012964173,
+      -0.4020287990435568
+    ],
+    "single_seed_rank_raw": [
+      -0.4051013631273981,
+      -1.3853616405571108,
+      -0.3926786474964831
+    ],
+    "single_seed_rank_std_norm": 0.8760641848978555,
+    "single_seed_rank_std_raw": 0.5695735334561041,
+    "three_seed_mean_se_norm": 0.505795892978167,
+    "three_seed_mean_se_raw": 0.328843432864168
+  },
+  "reproduction": {
+    "test": {
+      "mpe_iql_farthest_landmark": {
+        "base_marl_iql_scenario2": {
+          "extrinsic": [
+            -47.8215091113035,
+            -50.216692336938706,
+            -46.60962227326378
+          ],
+          "intrinsic": [
+            -16.353880397535235,
+            -17.226734879373627,
+            -16.57265212158798
+          ]
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "extrinsic": [
+            -43.28370258799134,
+            -43.87875316744915,
+            -44.29587475806256
+          ],
+          "intrinsic": [
+            -13.24404448821252,
+            -13.355172498905414,
+            -13.284846239459956
+          ]
+        },
+        "psi_iql_scenario2": {
+          "extrinsic": [
+            -43.13402965930848,
+            -44.069576238271594,
+            -42.570482724474985
+          ],
+          "intrinsic": [
+            -13.355279693946068,
+            -13.265313354058453,
+            -13.097205284348133
+          ]
+        }
+      },
+      "mpe_iql_fixed_landmark": {
+        "base_marl_iql": {
+          "extrinsic": [
+            -45.17719247563569,
+            -47.35783863484587,
+            -49.41739533801063
+          ],
+          "intrinsic": [
+            -16.72735409788278,
+            -23.713137833043213,
+            -23.19730200187493
+          ]
+        },
+        "intrinsic_reward_iql": {
+          "extrinsic": [
+            -36.96103679611691,
+            -38.51887175457124,
+            -37.111756347081304
+          ],
+          "intrinsic": [
+            -9.464131266367787,
+            -9.33386479081118,
+            -9.337034899108936
+          ]
+        },
+        "psi_iql": {
+          "extrinsic": [
+            -36.87327002332255,
+            -37.996449546449895,
+            -37.28244454438898
+          ],
+          "intrinsic": [
+            -9.32157182207088,
+            -9.15532915522282,
+            -9.385259247344916
+          ]
+        }
+      },
+      "paired": {
+        "mpe_iql_farthest_landmark": {
+          "base_marl_iql_scenario2": {
+            "d_extrinsic": [
+              4.687479451995017,
+              6.147116098667112,
+              4.039139548788796
+            ],
+            "d_intrinsic": [
+              2.998600703589167,
+              3.961421525315174,
+              3.4754468372398453
+            ]
+          },
+          "intrinsic_reward_iql_scenario2": {
+            "d_extrinsic": [
+              0.14967292868286108,
+              -0.19082307082244654,
+              1.7253920335875748
+            ],
+            "d_intrinsic": [
+              -0.11123520573354817,
+              0.08985914484696167,
+              0.18764095511182255
+            ]
+          }
+        },
+        "mpe_iql_fixed_landmark": {
+          "base_marl_iql": {
+            "d_extrinsic": [
+              8.303922452313145,
+              9.361389088395974,
+              12.134950793621648
+            ],
+            "d_intrinsic": [
+              7.405782275811902,
+              14.557808677820393,
+              13.812042754530015
+            ]
+          },
+          "intrinsic_reward_iql": {
+            "d_extrinsic": [
+              0.08776677279436029,
+              0.5224222081213412,
+              -0.17068819730767615
+            ],
+            "d_intrinsic": [
+              0.14255944429690715,
+              0.17853563558836072,
+              -0.048224348235979875
+            ]
+          }
+        }
+      }
+    },
+    "train": {
+      "mpe_iql_farthest_landmark": {
+        "base_marl_iql_scenario2": {
+          "extrinsic": [
+            -47.49331054800694,
+            -50.388851101947964,
+            -46.374354915517074
+          ],
+          "intrinsic": [
+            -16.235891999596216,
+            -17.47002051348783,
+            -16.02378118104242
+          ]
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "extrinsic": [
+            -43.026931862302064,
+            -43.77509715646744,
+            -44.56308021965793
+          ],
+          "intrinsic": [
+            -13.185768819880167,
+            -13.416857420180621,
+            -13.396890776252217
+          ]
+        },
+        "psi_iql_scenario2": {
+          "extrinsic": [
+            -43.203244457715286,
+            -43.66893412773083,
+            -42.247706872784775
+          ],
+          "intrinsic": [
+            -13.400999394972217,
+            -13.357263726626211,
+            -12.959541871640674
+          ]
+        }
+      },
+      "mpe_iql_fixed_landmark": {
+        "base_marl_iql": {
+          "extrinsic": [
+            -45.25756657607953,
+            -47.62898045774794,
+            -49.215180555802945
+          ],
+          "intrinsic": [
+            -16.809355004227232,
+            -23.769139583880456,
+            -23.837765884718117
+          ]
+        },
+        "intrinsic_reward_iql": {
+          "extrinsic": [
+            -37.30849772648965,
+            -38.856723250584245,
+            -37.47604518773548
+          ],
+          "intrinsic": [
+            -9.629069009993334,
+            -9.483623987309198,
+            -9.518204455709679
+          ]
+        },
+        "psi_iql": {
+          "extrinsic": [
+            -37.28435801702952,
+            -38.36444157616367,
+            -37.56117533991501
+          ],
+          "intrinsic": [
+            -9.57470884195782,
+            -9.395307806925729,
+            -9.528617779610883
+          ]
+        }
+      },
+      "paired": {
+        "mpe_iql_farthest_landmark": {
+          "base_marl_iql_scenario2": {
+            "d_extrinsic": [
+              4.290066090291653,
+              6.719916974217135,
+              4.126648042732299
+            ],
+            "d_intrinsic": [
+              2.834892604623999,
+              4.11275678686162,
+              3.0642393094017457
+            ]
+          },
+          "intrinsic_reward_iql_scenario2": {
+            "d_extrinsic": [
+              -0.17631259541322208,
+              0.10616302873660999,
+              2.3153733468731517
+            ],
+            "d_intrinsic": [
+              -0.21523057509205046,
+              0.05959369355440991,
+              0.4373489046115431
+            ]
+          }
+        },
+        "mpe_iql_fixed_landmark": {
+          "base_marl_iql": {
+            "d_extrinsic": [
+              7.973208559050015,
+              9.264538881584272,
+              11.654005215887935
+            ],
+            "d_intrinsic": [
+              7.234646162269412,
+              14.373831776954727,
+              14.309148105107234
+            ]
+          },
+          "intrinsic_reward_iql": {
+            "d_extrinsic": [
+              0.024139709460129666,
+              0.4922816744205747,
+              -0.08513015217953068
+            ],
+            "d_intrinsic": [
+              0.05436016803551347,
+              0.08831618038346889,
+              -0.010413323901204308
+            ]
+          }
+        }
+      }
+    }
+  }
+}

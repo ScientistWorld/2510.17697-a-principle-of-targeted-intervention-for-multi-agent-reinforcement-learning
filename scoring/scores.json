@@ -1,0 +1,96 @@
+{
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "results": {
+        "base_marl_iql_scenario2": {
+          "extrinsic_return": -48.08550552182399,
+          "intrinsic_return": -16.57656456470882
+        },
+        "intrinsic_reward_iql_scenario2": {
+          "extrinsic_return": -43.78836974614248,
+          "intrinsic_return": -13.333172338771002
+        },
+        "psi_iql_scenario2": {
+          "extrinsic_return": -43.0399618194103,
+          "intrinsic_return": -13.2392683310797
+        }
+      }
+    },
+    "mpe_iql_fixed_landmark": {
+      "results": {
+        "base_marl_iql": {
+          "extrinsic_return": -47.3672425298768,
+          "intrinsic_return": -21.472086824275266
+        },
+        "intrinsic_reward_iql": {
+          "extrinsic_return": -37.88042205493645,
+          "intrinsic_return": -9.543632484337403
+        },
+        "psi_iql": {
+          "extrinsic_return": -37.73665831103607,
+          "intrinsic_return": -9.499544809498145
+        }
+      }
+    }
+  },
+  "metadata": {
+    "episode_steps": 26,
+    "evaluator": "gym-owned policy rollouts (eval/train/score_policies.py)",
+    "failures": {},
+    "fixed_rows": {
+      "mpe_iql_farthest_landmark": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2"
+      ],
+      "mpe_iql_fixed_landmark": [
+        "base_marl_iql",
+        "intrinsic_reward_iql"
+      ]
+    },
+    "floors": {
+      "extrinsic_return": -100.0,
+      "intrinsic_return": -60.0
+    },
+    "num_episodes": 4096,
+    "per_seed": {
+      "mpe_iql_farthest_landmark": {
+        "psi_iql_scenario2": {
+          "0": {
+            "extrinsic_return": -43.203244457715286,
+            "intrinsic_return": -13.400999394972217
+          },
+          "1": {
+            "extrinsic_return": -43.66893412773083,
+            "intrinsic_return": -13.357263726626211
+          },
+          "2": {
+            "extrinsic_return": -42.247706872784775,
+            "intrinsic_return": -12.959541871640674
+          }
+        }
+      },
+      "mpe_iql_fixed_landmark": {
+        "psi_iql": {
+          "0": {
+            "extrinsic_return": -37.28435801702952,
+            "intrinsic_return": -9.57470884195782
+          },
+          "1": {
+            "extrinsic_return": -38.36444157616367,
+            "intrinsic_return": -9.395307806925729
+          },
+          "2": {
+            "extrinsic_return": -37.56117533991501,
+            "intrinsic_return": -9.528617779610883
+          }
+        }
+      }
+    },
+    "split": "train",
+    "training_seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}

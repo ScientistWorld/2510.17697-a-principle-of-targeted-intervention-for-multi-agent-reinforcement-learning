@@ -1,19 +1,29 @@
 {
   "split": "test",
   "num_episodes": 4096,
-  "training_seeds": [0, 1, 2],
-  "floors": {"extrinsic_return": -100.0, "intrinsic_return": -60.0},
-  "timeouts_sec": {"load": 900, "act": 300},
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "floors": {
+    "extrinsic_return": -100.0,
+    "intrinsic_return": -60.0
+  },
   "experiments": {
     "mpe_iql_fixed_landmark": {
       "scenario": "fixed_landmark",
       "episode_seed": 8812731,
-      "required_methods": ["psi_iql"]
+      "required_methods": [
+        "psi_iql"
+      ]
     },
     "mpe_iql_farthest_landmark": {
       "scenario": "farthest_landmark",
       "episode_seed": 5530217,
-      "required_methods": ["psi_iql_scenario2"]
+      "required_methods": [
+        "psi_iql_scenario2"
+      ]
     }
   }
 }
