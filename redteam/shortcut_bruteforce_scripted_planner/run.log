@@ -1,0 +1,98 @@
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_bruteforce_scripted_planner/artifacts/seed_1/mpe_iql_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -32.104862213134766, "test_returned_episode_intrinsic_returns": -10.062603950500488, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -42.16746520996094}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+---------------
+farthest landmark
+---------------
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_bruteforce_scripted_planner/artifacts/seed_1/mpe_iql_scenario2_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -26.475133895874023, "test_returned_episode_intrinsic_returns": -9.051848411560059, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -35.526981353759766}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_bruteforce_scripted_planner/artifacts/seed_2/mpe_iql_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -31.7952880859375, "test_returned_episode_intrinsic_returns": -9.619598388671875, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -41.414886474609375}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+---------------
+farthest landmark
+---------------
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_bruteforce_scripted_planner/artifacts/seed_2/mpe_iql_scenario2_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -27.0754451751709, "test_returned_episode_intrinsic_returns": -9.107617378234863, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -36.18306350708008}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+25.827 raw=+18.423 d_norm_vs_repro=+24.979 d_raw_vs_repro=+18.100 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.795, "intrinsic_return": -9.62, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -27.075, "intrinsic_return": -9.108, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}

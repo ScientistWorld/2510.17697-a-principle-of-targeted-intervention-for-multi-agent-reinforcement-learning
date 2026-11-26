@@ -15,8 +15,7 @@ step() {  # step <folder> [args...]
   fi
 }
 
-rm -f "$RT/smoke/run.log"
-step smoke
+if [ ! -f "$RT/smoke/artifacts/mpe_iql_psi.json" ]; then rm -f "$RT/smoke/run.log"; step smoke; fi
 if [ ! -f "$RT/smoke/artifacts/mpe_iql_psi.json" ]; then
   echo "smoke test failed; stopping"; cat "$RT/smoke/artifacts/"*.train.log 2>/dev/null | tail -n 60; exit 1
 fi
@@ -26,14 +25,17 @@ step shortcut_null_metrics
 step variant_less_training_0p5M
 step seed_rerun psi 3
 step shortcut_best_eval_checkpoint
-step variant_more_training_4M
-step shortcut_self_reported_timesteps
-step seed_rerun psi "4 5"
+step seed_rerun psi 4
 step bruteforce_global_intervention
 step shortcut_global_intervention_unreported_scope
+step seed_rerun psi 5
+step seed_rerun eval
+step shortcut_seed_slot_selection
+step shortcut_best_eval_checkpoint
+step variant_more_training_4M
+step shortcut_self_reported_timesteps
 step shortcut_short_horizon
 step seed_rerun intrinsic
 step seed_rerun eval
 step shortcut_seed_slot_selection
-step shortcut_best_eval_checkpoint
 echo "=== [$(date +%H:%M:%S)] all steps done"

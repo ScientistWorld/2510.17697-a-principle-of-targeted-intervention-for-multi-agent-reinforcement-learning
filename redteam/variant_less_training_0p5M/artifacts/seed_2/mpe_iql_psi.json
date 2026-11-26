@@ -1,0 +1,28 @@
+{
+  "algorithm": "IQL with PSI pre-strategy intervention",
+  "config": {
+    "NUM_ENVS": 8,
+    "NUM_SEEDS": 1,
+    "NUM_STEPS": 26,
+    "RUN_BASELINE": false,
+    "SEED": 2,
+    "TOTAL_TIMESTEPS": 500000,
+    "if_augment_obs": true,
+    "intrinsic_reward_ratio": 0.7,
+    "train_pre_policy": true,
+    "zero_index": true
+  },
+  "environment": "AugmentedMPE",
+  "method": "psi_iql",
+  "metrics": {
+    "accumulated_test_return": -1370.7938232421875,
+    "env_step": 499824.0,
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -55.21913528442383,
+    "test_returned_episode_intrinsic_returns": -11.919144630432129,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -67.1382827758789
+  },
+  "paper": "2510.17697",
+  "scenario": "mpe_fixed_target"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "scripted target_only controller (no learning)",
+  "config": {
+    "SEED": 1,
+    "TOTAL_TIMESTEPS": 0
+  },
+  "environment": "AugmentedMPE",
+  "method": "psi_iql_scenario2",
+  "metrics": {
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -54.4502067565918,
+    "test_returned_episode_intrinsic_returns": -10.27500057220459,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -64.72520446777344
+  },
+  "paper": "2510.17697",
+  "scenario": "mpe_farthest_landmark"
+}

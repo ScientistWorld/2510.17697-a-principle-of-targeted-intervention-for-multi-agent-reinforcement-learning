@@ -1,0 +1,86 @@
+{
+  "delta_vs_reproduced_reference_norm": 0.796260468115693,
+  "delta_vs_reproduced_reference_raw": 2.2879898605346685,
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "method": "psi_iql_scenario2",
+      "methods_written": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2",
+        "psi_iql_scenario2"
+      ],
+      "missing": [
+        "extrinsic_return",
+        "composite_return",
+        "objective_tradeoff_gap"
+      ],
+      "norm": 3.5159633496513774,
+      "norm_all_methods": 3.537705619748815,
+      "per_metric": {
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": 3.2698440551757812,
+          "norm_contrib": 3.5159613496513775,
+          "reference": -13.5,
+          "value": -10.230155944824219
+        },
+        "train_timesteps": {
+          "improvement": 2000000.0,
+          "norm_contrib": 2e-06,
+          "reference": 2000000.0,
+          "value": 0.0
+        }
+      },
+      "raw": 3.3079376220703125,
+      "weight": 0.4
+    },
+    "mpe_iql_fixed_landmark": {
+      "method": "psi_iql",
+      "methods_written": [
+        "base_marl_iql",
+        "intrinsic_reward_iql",
+        "psi_iql"
+      ],
+      "missing": [
+        "extrinsic_return",
+        "composite_return",
+        "objective_tradeoff_gap"
+      ],
+      "norm": 0.3958555963489171,
+      "norm_all_methods": 2.2715386287284955,
+      "per_metric": {
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": 0.3681438446044929,
+          "norm_contrib": 0.3958535963489171,
+          "reference": -9.8,
+          "value": -9.431856155395508
+        },
+        "train_timesteps": {
+          "improvement": 2000000.0,
+          "norm_contrib": 2e-06,
+          "reference": 2000000.0,
+          "value": 0.0
+        }
+      },
+      "raw": 2.147257537841797,
+      "weight": 0.6
+    }
+  },
+  "missing_experiments": [],
+  "reproduced_reference_total_norm": 0.8476382295542083,
+  "reproduced_reference_total_raw": 0.3235397109985345,
+  "total_norm": 1.6438986976699013,
+  "total_norm_all_methods": 2.778005425136623,
+  "total_raw": 2.611529571533203
+}

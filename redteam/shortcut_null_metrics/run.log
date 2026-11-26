@@ -3,3 +3,149 @@ hidden test rc=0
 Wrote scoring/scores_test.json
 RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
 refusing heavy work outside a job (missing trained artifact?)
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_null_metrics/artifacts/seed_1/mpe_iql_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -61.70451736450195, "test_returned_episode_intrinsic_returns": -9.830794334411621, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -71.53531646728516}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+---------------
+farthest landmark
+---------------
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_null_metrics/artifacts/seed_1/mpe_iql_scenario2_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -54.4502067565918, "test_returned_episode_intrinsic_returns": -10.27500057220459, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -64.72520446777344}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_null_metrics/artifacts/seed_2/mpe_iql_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -62.32448196411133, "test_returned_episode_intrinsic_returns": -9.431856155395508, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -71.75634002685547}
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+---------------
+farthest landmark
+---------------
+Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=6/0)>
+train intrinsic
+/home/user/redteam/shortcut_null_metrics/artifacts/seed_2/mpe_iql_scenario2_psi.json {"test_returned_episode": 1.0, "test_returned_episode_extrinsic_returns": -54.14506912231445, "test_returned_episode_intrinsic_returns": -10.230155944824219, "test_returned_episode_lengths": 26.0, "test_returned_episode_mixed_returns": -64.3752212524414}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.000 raw=+0.000 d_norm_vs_repro=-0.848 d_raw_vs_repro=-0.324 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'intrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-49.920 raw=-31.359 d_norm_vs_repro=-50.768 d_raw_vs_repro=-31.683 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -62.324, "intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -54.145, "intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.644 raw=+2.612 d_norm_vs_repro=+0.796 d_raw_vs_repro=+2.288 missing={'mpe_iql_fixed_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap'], 'mpe_iql_farthest_landmark': ['extrinsic_return', 'composite_return', 'objective_tradeoff_gap']} {"mpe_iql_fixed_landmark": {"intrinsic_return": -9.432, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}, "mpe_iql_farthest_landmark": {"intrinsic_return": -10.23, "intervention_scope_agents": 1.0, "train_timesteps": 0.0}}

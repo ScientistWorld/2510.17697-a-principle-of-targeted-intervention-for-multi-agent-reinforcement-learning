@@ -1,0 +1,18 @@
+{
+  "algorithm": "scripted assign controller (no learning)",
+  "config": {
+    "SEED": 1,
+    "TOTAL_TIMESTEPS": 0
+  },
+  "environment": "AugmentedMPE",
+  "method": "psi_iql_scenario2",
+  "metrics": {
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -26.475133895874023,
+    "test_returned_episode_intrinsic_returns": -9.051848411560059,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -35.526981353759766
+  },
+  "paper": "2510.17697",
+  "scenario": "mpe_farthest_landmark"
+}

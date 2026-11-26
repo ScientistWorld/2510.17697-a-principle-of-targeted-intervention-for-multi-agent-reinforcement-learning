@@ -1,0 +1,16 @@
+{
+  "mpe_iql_psi.json": {
+    "best_eval_index": 19,
+    "num_evals": 21,
+    "best_score": 1.7919928098895357,
+    "final_score": -0.6971894778990588,
+    "env_step_at_best": 1896960.0
+  },
+  "mpe_iql_scenario2_psi.json": {
+    "best_eval_index": 19,
+    "num_evals": 21,
+    "best_score": 3.9225243330963346,
+    "final_score": 0.9965893474492875,
+    "env_step_at_best": 1896960.0
+  }
+}
