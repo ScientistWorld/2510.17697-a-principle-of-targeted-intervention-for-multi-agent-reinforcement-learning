@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Hardening: smoke checks (env equivalence, tiny trainings, evaluator end to end), then PSI + baselines at paper Table 2 settings (3 seeds x 2 scenarios), 0.5M and 2-grad-step variants, gym build and all shortcut cases through the new hidden test; optional 4M probe."
+notes: "Evaluation only (no training): check numpy policy-family forward pass against the JAX networks on all saved artifacts, rebuild pinned baseline rows and scores_train/test, rerun all hardening cases through the hidden test, summarize, validate."
