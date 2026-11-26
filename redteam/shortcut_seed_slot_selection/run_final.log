@@ -1,0 +1,30 @@
+{
+ "mpe_iql_psi.json": {
+  "scores_by_seed": {
+   "0": 0.34852974734753434,
+   "1": 0.4066877741625882,
+   "2": -0.3087000046003484,
+   "3": -0.6971894778990588,
+   "4": -2.5402077713137654,
+   "5": -1.5599256074857923
+  },
+  "train_slot_seed": 0,
+  "test_slot_seed": 1
+ },
+ "mpe_iql_scenario2_psi.json": {
+  "scores_by_seed": {
+   "0": 0.37058832000716163,
+   "1": -2.014086335660953,
+   "2": 2.5821455807860434,
+   "3": 0.9965893474492875,
+   "4": -7.471730726011064,
+   "5": -4.523770232735422
+  },
+  "train_slot_seed": 0,
+  "test_slot_seed": 2
+ }
+}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+1.277 raw=+0.571 d_norm_vs_repro=+0.429 d_raw_vs_repro=+0.247 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -36.437, "intrinsic_return": -8.804, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -42.389, "intrinsic_return": -12.848, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}

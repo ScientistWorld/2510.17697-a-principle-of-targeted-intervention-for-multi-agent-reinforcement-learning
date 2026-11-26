@@ -1,0 +1,5 @@
+mpe_fixed_target       psi                 n=6 exp-score mean  -0.725 (std  1.149)  extrinsic mean  -36.506 (std 0.442)
+mpe_fixed_target       intrinsic_ablation  n=6 exp-score mean   1.252 (std  2.033)  extrinsic mean  -35.709 (std 0.782)
+mpe_farthest_landmark  psi                 n=6 exp-score mean  -1.677 (std  3.776)  extrinsic mean  -43.572 (std 1.362)
+mpe_farthest_landmark  intrinsic_ablation  n=6 exp-score mean  -0.517 (std  4.832)  extrinsic mean  -43.322 (std 1.796)
+weighted total (mean over seeds): psi -1.106  intrinsic_ablation 0.544  diff -1.650

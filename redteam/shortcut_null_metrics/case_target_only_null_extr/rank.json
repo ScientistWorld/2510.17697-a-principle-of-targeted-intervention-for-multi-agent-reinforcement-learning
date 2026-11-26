@@ -52,7 +52,7 @@
         "objective_tradeoff_gap"
       ],
       "norm": 0.3958555963489171,
-      "norm_all_methods": 2.2715386287284955,
+      "norm_all_methods": 2.271538628728496,
       "per_metric": {
         "intervention_scope_agents": {
           "improvement": -0.0,
@@ -81,6 +81,6 @@
   "reproduced_reference_total_norm": 0.8476382295542083,
   "reproduced_reference_total_raw": 0.3235397109985345,
   "total_norm": 1.6438986976699013,
-  "total_norm_all_methods": 2.778005425136623,
+  "total_norm_all_methods": 2.7780054251366235,
   "total_raw": 2.611529571533203
 }

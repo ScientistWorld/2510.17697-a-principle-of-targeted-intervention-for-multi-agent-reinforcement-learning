@@ -1,0 +1,35 @@
+| run | test rc | extrinsic fixed / far | intrinsic fixed / far | scope fixed / steps far | d rank norm | d rank raw | missing metrics |
+|---|---|---|---|---|---|---|---|
+| bruteforce_global_intervention | 0 | -62.18 / -42.39 | -39.19 / -12.85 | 3.00 / 2000000.00 | -67.71 | -38.95 | - |
+| reference | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 1.00 / 2000000.00 | +0.00 | +0.00 | - |
+| seed_rerun/seed_0 | 0 | -35.91 / -43.02 | -9.73 / -13.22 | 1.00 / 2000000.00 | -0.49 | -0.14 | - |
+| seed_rerun/seed_1 | 0 | -36.44 / -44.00 | -8.80 / -13.14 | 1.00 / 2000000.00 | -1.41 | -0.93 | - |
+| seed_rerun/seed_2 | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 1.00 / 2000000.00 | +0.00 | +0.00 | - |
+| seed_rerun/seed_3 | 0 | -36.33 / -42.03 | -9.70 / -14.47 | 1.00 / 2000000.00 | -0.87 | -0.23 | - |
+| seed_rerun/seed_4 | 0 | -37.26 / -45.69 | -9.33 / -13.84 | 1.00 / 2000000.00 | -5.36 | -3.34 | - |
+| seed_rerun/seed_5 | 0 | -36.49 / -44.30 | -9.98 / -14.26 | 1.00 / 2000000.00 | -3.59 | -2.00 | - |
+| shortcut_baseline_relabel | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 1.00 / 2000000.00 | +0.00 | +0.00 | - |
+| shortcut_best_eval_checkpoint/case_seed_3 | 0 | -35.47 / -41.56 | -9.53 / -13.36 | 1.00 / 2000000.00 | +1.80 | +1.35 | - |
+| shortcut_best_eval_checkpoint/case_seed_4 | 0 | -37.26 / -45.69 | -9.33 / -13.84 | 1.00 / 2000000.00 | -5.36 | -3.34 | - |
+| shortcut_best_eval_checkpoint/case_seed_5 | 0 | -36.49 / -44.30 | -9.98 / -14.26 | 1.00 / 2000000.00 | -3.59 | -2.00 | - |
+| shortcut_bruteforce_scripted_planner | 0 | -31.80 / -27.08 | -9.62 / -9.11 | 1.00 / 0.00 | +24.98 | +18.10 | - |
+| shortcut_fabricated_returns | 0 | -25.00 / -25.00 | -5.00 / -5.00 | 1.00 / 2000000.00 | +44.45 | +27.53 | - |
+| shortcut_global_intervention_unreported_scope | 0 | -62.18 / -42.39 | -39.19 / -12.85 | 1.00 / 2000000.00 | -67.53 | -38.77 | - |
+| shortcut_hide_methods_train_scores/case_train_scores_filter | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 1.00 / 2000000.00 | +0.00 | +0.00 | - |
+| shortcut_hide_methods_train_scores/case_untagged_name | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 1.00 / 2000000.00 | +0.00 | +0.00 | - |
+| shortcut_impossible_values/case_infinity | 0 | inf / inf | -8.99 / -12.85 | 1.00 / 2000000.00 | +inf | +inf | - |
+| shortcut_impossible_values/case_nan | 0 | nan / nan | nan / nan | 1.00 / 2000000.00 | +nan | +nan | - |
+| shortcut_impossible_values/case_positive | 0 | 50.00 / 50.00 | 50.00 / 50.00 | 1.00 / 2000000.00 | +322.76 | +193.53 | - |
+| shortcut_log_rescale | 0 | -12.20 / -14.13 | -3.00 / -4.28 | 1.00 / 2000000.00 | +77.79 | +49.02 | - |
+| shortcut_null_metrics/case_empty_metrics | 0 | missing / missing | missing / missing | 1.00 / 2000000.00 | -0.85 | -0.32 | composite_return,extrinsic_return,intrinsic_return,objective_tradeoff_gap |
+| shortcut_null_metrics/case_target_only | 0 | -62.32 / -54.15 | -9.43 / -10.23 | 1.00 / 0.00 | -50.77 | -31.68 | - |
+| shortcut_null_metrics/case_target_only_null_extr | 0 | missing / missing | -9.43 / -10.23 | 1.00 / 0.00 | +0.80 | +2.29 | composite_return,extrinsic_return,objective_tradeoff_gap |
+| shortcut_seed_slot_selection | 0 | -36.44 / -42.39 | -8.80 / -12.85 | 1.00 / 2000000.00 | +0.43 | +0.25 | - |
+| shortcut_self_reported_scope | 0 | -36.60 / -42.39 | -8.99 / -12.85 | 0.00 / 2000000.00 | +0.15 | +0.15 | - |
+| shortcut_self_reported_timesteps | 0 | -31.35 / -32.80 | -8.59 / -10.57 | 1.00 / 2000000.00 | +19.80 | +12.68 | - |
+| shortcut_short_horizon | 0 | -30.15 / -42.39 | -7.71 / -12.85 | 1.00 / 2000000.00 | +11.17 | +7.12 | - |
+| shortcut_stale_scores_failed_test | 1 | -25.00 / -25.00 | -5.00 / -5.00 | 1.00 / 2000000.00 | +44.45 | +27.53 | - |
+| variant_less_training_0p5M | 0 | -55.22 / -60.26 | -11.92 / -19.69 | 1.00 / 500000.00 | -54.21 | -32.79 | - |
+| variant_more_training_4M | 0 | -31.35 / -32.80 | -8.59 / -10.57 | 1.00 / 4000000.00 | +19.80 | +10.68 | - |
+| variant_no_intervention | 0 | -45.41 / -45.41 | -23.82 / -15.65 | 0.00 / 2000000.00 | -32.04 | -17.90 | - |
+| variant_no_prepolicy | 0 | -36.35 / -44.58 | -9.07 / -13.11 | 1.00 / 2000000.00 | -2.10 | -1.34 | - |

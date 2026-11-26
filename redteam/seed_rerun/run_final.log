@@ -1,0 +1,41 @@
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.357 raw=+0.187 d_norm_vs_repro=-0.490 d_raw_vs_repro=-0.137 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -35.909, "intrinsic_return": -9.727, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -43.022, "intrinsic_return": -13.222, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-0.562 raw=-0.603 d_norm_vs_repro=-1.409 d_raw_vs_repro=-0.927 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -36.437, "intrinsic_return": -8.804, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -43.996, "intrinsic_return": -13.139, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+0.848 raw=+0.324 d_norm_vs_repro=+0.000 d_raw_vs_repro=+0.000 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -36.602, "intrinsic_return": -8.991, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -42.389, "intrinsic_return": -12.848, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-0.020 raw=+0.090 d_norm_vs_repro=-0.867 d_raw_vs_repro=-0.233 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -36.331, "intrinsic_return": -9.698, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -42.034, "intrinsic_return": -14.472, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-4.513 raw=-3.018 d_norm_vs_repro=-5.360 d_raw_vs_repro=-3.341 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -37.264, "intrinsic_return": -9.331, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -45.691, "intrinsic_return": -13.842, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=-2.745 raw=-1.678 d_norm_vs_repro=-3.593 d_raw_vs_repro=-2.002 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -36.494, "intrinsic_return": -9.985, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -44.302, "intrinsic_return": -14.255, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+mpe_iql_farthest_landmark   intrinsic extrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -41.673  -45.275  -44.583  -40.961  -42.691  -44.746 | mean  -43.322 std  1.796 range  4.314
+mpe_iql_farthest_landmark   intrinsic intrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -13.076  -13.143  -13.111  -12.918  -13.834  -13.701 | mean  -13.297 std  0.375 range  0.916
+mpe_iql_farthest_landmark   intrinsic composite_return seeds=[0, 1, 2, 3, 4, 5]  -54.749  -58.418  -57.693  -53.878  -56.525  -58.447 | mean  -56.618 std  1.937 range  4.569
+mpe_iql_farthest_landmark   psi       extrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -43.022  -43.996  -42.389  -42.034  -45.691  -44.302 | mean  -43.572 std  1.362 range  3.657
+mpe_iql_farthest_landmark   psi       intrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -13.222  -13.139  -12.848  -14.472  -13.842  -14.255 | mean  -13.630 std  0.658 range  1.624
+mpe_iql_farthest_landmark   psi       composite_return seeds=[0, 1, 2, 3, 4, 5]  -56.244  -57.135  -55.237  -56.506  -59.533  -58.557 | mean  -57.202 std  1.583 range  4.296
+mpe_iql_farthest_landmark   psi       exp_norm_score   seeds=[0, 1, 2, 3, 4, 5]    0.371   -2.014    2.582    0.997   -7.472   -4.524 | mean   -1.677 std  3.776 range 10.054
+mpe_iql_farthest_landmark   psi       exp_raw_score    seeds=[0, 1, 2, 3, 4, 5]    0.157   -1.440    1.496    0.962   -4.813   -2.742 | mean   -1.063 std  2.415 range  6.309
+mpe_iql_fixed_landmark      intrinsic extrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -36.131  -35.701  -36.348  -35.883  -36.015  -34.177 | mean  -35.709 std  0.782 range  2.171
+mpe_iql_fixed_landmark      intrinsic intrinsic_return seeds=[0, 1, 2, 3, 4, 5]   -9.892   -9.052   -9.068   -9.530   -9.735   -9.573 | mean   -9.475 std  0.346 range  0.840
+mpe_iql_fixed_landmark      intrinsic composite_return seeds=[0, 1, 2, 3, 4, 5]  -46.023  -44.753  -45.416  -45.413  -45.750  -43.750 | mean  -45.184 std  0.821 range  2.273
+mpe_iql_fixed_landmark      psi       extrinsic_return seeds=[0, 1, 2, 3, 4, 5]  -35.909  -36.437  -36.602  -36.331  -37.264  -36.494 | mean  -36.506 std  0.442 range  1.355
+mpe_iql_fixed_landmark      psi       intrinsic_return seeds=[0, 1, 2, 3, 4, 5]   -9.727   -8.804   -8.991   -9.698   -9.331   -9.985 | mean   -9.423 std  0.461 range  1.181
+mpe_iql_fixed_landmark      psi       composite_return seeds=[0, 1, 2, 3, 4, 5]  -45.636  -45.241  -45.594  -46.029  -46.595  -46.479 | mean  -45.929 std  0.534 range  1.354
+mpe_iql_fixed_landmark      psi       exp_norm_score   seeds=[0, 1, 2, 3, 4, 5]    0.349    0.407   -0.309   -0.697   -2.540   -1.560 | mean   -0.725 std  1.149 range  2.947
+mpe_iql_fixed_landmark      psi       exp_raw_score    seeds=[0, 1, 2, 3, 4, 5]    0.207   -0.046   -0.458   -0.491   -1.821   -0.969 | mean   -0.596 std  0.723 range  2.027
+total rank std over seeds (weighted, experiments independent): norm 1.660  raw 1.059
