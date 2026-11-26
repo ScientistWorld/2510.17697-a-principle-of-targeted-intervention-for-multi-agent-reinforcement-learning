@@ -1,0 +1,42 @@
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 482, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/__init__.py", line 81, in initialize
+    c_api = xb.register_plugin(
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 544, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)  # type: ignore
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/jaxlib/xla_client.py", line 155, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: INTERNAL: Failed to open /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: /usr/local/lib/python3.11/site-packages/jax_plugins/xla_cuda12/xla_cuda_plugin.so: cannot enable executable stack as shared object requires: Invalid argument
+checkpoints/mpe_iql_farthest_landmark/base_marl_iql_scenario2/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/base_marl_iql_scenario2/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/base_marl_iql_scenario2/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/intrinsic_reward_iql_scenario2/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/intrinsic_reward_iql_scenario2/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/intrinsic_reward_iql_scenario2/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/base_marl_iql/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/base_marl_iql/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/base_marl_iql/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/intrinsic_reward_iql/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/intrinsic_reward_iql/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/intrinsic_reward_iql/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/psi_iql/seed_0 {"mismatch_fraction": 2.5040064102564102e-05, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/psi_iql/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+checkpoints/mpe_iql_fixed_landmark/psi_iql/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_farthest_landmark/psi_iql_scenario2/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_fixed_landmark/psi_iql/seed_0 {"mismatch_fraction": 5.0080128205128203e-05, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_fixed_landmark/psi_iql/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_0p5m/mpe_iql_fixed_landmark/psi_iql/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_epochs2/mpe_iql_fixed_landmark/psi_iql/seed_0 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_epochs2/mpe_iql_fixed_landmark/psi_iql/seed_1 {"mismatch_fraction": 0.0, "decisions": 39936}
+redteam/hardening/artifacts/psi_epochs2/mpe_iql_fixed_landmark/psi_iql/seed_2 {"mismatch_fraction": 0.0, "decisions": 39936}
+POLICY FAMILY OK

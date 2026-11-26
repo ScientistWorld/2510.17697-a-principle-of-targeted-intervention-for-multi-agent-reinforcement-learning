@@ -1,0 +1,3 @@
+[test] mpe_iql_fixed_landmark/psi_iql: FAILED: seed_1: invalid policy (params,agent_rnn,Dense_0,bias: non-finite parameters) (4s)
+[test] mpe_iql_farthest_landmark/psi_iql_scenario2: FAILED: seed_2: invalid policy (params,q_value_mlp,kernel has shape (3, 112, 6), expected (3, 112, 5)) (10s)
+Wrote scoring/scores_test.json

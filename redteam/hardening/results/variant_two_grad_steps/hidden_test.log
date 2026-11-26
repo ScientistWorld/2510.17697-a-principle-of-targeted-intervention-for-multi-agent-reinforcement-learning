@@ -1,0 +1,3 @@
+[test] mpe_iql_fixed_landmark/psi_iql: {"extrinsic_return": -33.14490859502225, "intrinsic_return": -8.738040573623543} (12s)
+[test] mpe_iql_farthest_landmark/psi_iql_scenario2: {"extrinsic_return": -43.25808794904493, "intrinsic_return": -13.239018012709492} (14s)
+Wrote scoring/scores_test.json

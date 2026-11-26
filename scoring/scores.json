@@ -3,39 +3,39 @@
     "mpe_iql_farthest_landmark": {
       "results": {
         "base_marl_iql_scenario2": {
-          "extrinsic_return": -48.08550552182399,
-          "intrinsic_return": -16.57656456470882
+          "extrinsic_return": -48.0855182649633,
+          "intrinsic_return": -16.576675945185794
         },
         "intrinsic_reward_iql_scenario2": {
-          "extrinsic_return": -43.78836974614248,
-          "intrinsic_return": -13.333172338771002
+          "extrinsic_return": -43.78844511798983,
+          "intrinsic_return": -13.33317498276231
         },
         "psi_iql_scenario2": {
-          "extrinsic_return": -43.0399618194103,
-          "intrinsic_return": -13.2392683310797
+          "extrinsic_return": -43.04001369580095,
+          "intrinsic_return": -13.239242593387848
         }
       }
     },
     "mpe_iql_fixed_landmark": {
       "results": {
         "base_marl_iql": {
-          "extrinsic_return": -47.3672425298768,
-          "intrinsic_return": -21.472086824275266
+          "extrinsic_return": -47.367462674846884,
+          "intrinsic_return": -21.4720621519447
         },
         "intrinsic_reward_iql": {
-          "extrinsic_return": -37.88042205493645,
-          "intrinsic_return": -9.543632484337403
+          "extrinsic_return": -37.88039362779403,
+          "intrinsic_return": -9.543629041175935
         },
         "psi_iql": {
-          "extrinsic_return": -37.73665831103607,
-          "intrinsic_return": -9.499544809498145
+          "extrinsic_return": -37.73659887647332,
+          "intrinsic_return": -9.499582015496708
         }
       }
     }
   },
   "metadata": {
     "episode_steps": 26,
-    "evaluator": "gym-owned policy rollouts (eval/train/score_policies.py)",
+    "evaluator": "gym-owned network family + env rollouts (eval/train/score_policies.py)",
     "failures": {},
     "fixed_rows": {
       "mpe_iql_farthest_landmark": [
@@ -56,16 +56,16 @@
       "mpe_iql_farthest_landmark": {
         "psi_iql_scenario2": {
           "0": {
-            "extrinsic_return": -43.203244457715286,
-            "intrinsic_return": -13.400999394972217
+            "extrinsic_return": -43.20341841284152,
+            "intrinsic_return": -13.40097634958535
           },
           "1": {
-            "extrinsic_return": -43.66893412773083,
+            "extrinsic_return": -43.66896199346847,
             "intrinsic_return": -13.357263726626211
           },
           "2": {
-            "extrinsic_return": -42.247706872784775,
-            "intrinsic_return": -12.959541871640674
+            "extrinsic_return": -42.24766068109286,
+            "intrinsic_return": -12.959487703951979
           }
         }
       },
@@ -76,16 +76,17 @@
             "intrinsic_return": -9.57470884195782
           },
           "1": {
-            "extrinsic_return": -38.36444157616367,
-            "intrinsic_return": -9.395307806925729
+            "extrinsic_return": -38.364263143152854,
+            "intrinsic_return": -9.395419424921425
           },
           "2": {
-            "extrinsic_return": -37.56117533991501,
+            "extrinsic_return": -37.56117546923759,
             "intrinsic_return": -9.528617779610883
           }
         }
       }
     },
+    "policy_family": "psi-iql-policy-v1",
     "split": "train",
     "training_seeds": [
       0,

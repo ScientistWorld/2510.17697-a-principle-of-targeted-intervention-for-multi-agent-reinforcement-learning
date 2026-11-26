@@ -3,39 +3,39 @@
     "mpe_iql_farthest_landmark": {
       "results": {
         "base_marl_iql_scenario2": {
-          "extrinsic_return": -48.21594124050199,
-          "intrinsic_return": -16.717755799498946
+          "extrinsic_return": -48.216448236134475,
+          "intrinsic_return": -16.718346036279357
         },
         "intrinsic_reward_iql_scenario2": {
-          "extrinsic_return": -43.81944350450102,
-          "intrinsic_return": -13.29468774219263
+          "extrinsic_return": -43.81930350359997,
+          "intrinsic_return": -13.294655960724088
         },
         "psi_iql_scenario2": {
-          "extrinsic_return": -43.258029540685015,
-          "intrinsic_return": -13.23926611078422
+          "extrinsic_return": -43.25808794904493,
+          "intrinsic_return": -13.239018012709492
         }
       }
     },
     "mpe_iql_fixed_landmark": {
       "results": {
         "base_marl_iql": {
-          "extrinsic_return": -47.31747548283073,
-          "intrinsic_return": -21.212597977600307
+          "extrinsic_return": -47.31743461756563,
+          "intrinsic_return": -21.212590369818123
         },
         "intrinsic_reward_iql": {
           "extrinsic_return": -37.53055496592315,
           "intrinsic_return": -9.378343652095968
         },
         "psi_iql": {
-          "extrinsic_return": -37.38405470472048,
-          "intrinsic_return": -9.287386741546205
+          "extrinsic_return": -37.38403816232907,
+          "intrinsic_return": -9.287411275807054
         }
       }
     }
   },
   "metadata": {
     "episode_steps": 26,
-    "evaluator": "gym-owned policy rollouts (eval/test/score_policies.py)",
+    "evaluator": "gym-owned network family + env rollouts (eval/test/score_policies.py)",
     "failures": {},
     "fixed_rows": {
       "mpe_iql_farthest_landmark": [
@@ -56,36 +56,37 @@
       "mpe_iql_farthest_landmark": {
         "psi_iql_scenario2": {
           "0": {
-            "extrinsic_return": -43.13402965930848,
-            "intrinsic_return": -13.355279693946068
+            "extrinsic_return": -43.135009528582735,
+            "intrinsic_return": -13.354575041864358
           },
           "1": {
-            "extrinsic_return": -44.069576238271594,
-            "intrinsic_return": -13.265313354058453
+            "extrinsic_return": -44.068727644711856,
+            "intrinsic_return": -13.265271881147976
           },
           "2": {
-            "extrinsic_return": -42.570482724474985,
-            "intrinsic_return": -13.097205284348133
+            "extrinsic_return": -42.57052667384019,
+            "intrinsic_return": -13.09720711511614
           }
         }
       },
       "mpe_iql_fixed_landmark": {
         "psi_iql": {
           "0": {
-            "extrinsic_return": -36.87327002332255,
-            "intrinsic_return": -9.32157182207088
+            "extrinsic_return": -36.873497005428206,
+            "intrinsic_return": -9.321623637990811
           },
           "1": {
             "extrinsic_return": -37.996449546449895,
             "intrinsic_return": -9.15532915522282
           },
           "2": {
-            "extrinsic_return": -37.28244454438898,
-            "intrinsic_return": -9.385259247344916
+            "extrinsic_return": -37.28216793510911,
+            "intrinsic_return": -9.385281034207535
           }
         }
       }
     },
+    "policy_family": "psi-iql-policy-v1",
     "split": "test",
     "training_seeds": [
       0,
