@@ -1,19 +1,55 @@
 # Evaluation
 
-Evaluation reads JSON artifacts from `checkpoints/` and writes `scoring/scores.json`. Each artifact contains final greedy-evaluation returns for one method and scenario. The evaluator does not import training code and can score any method that writes the same artifact format.
+Scoring runs only in `eval/`.  No number written by a method is read, and no method code runs.
 
-The validated experiments are:
+## What to submit
 
-- `mpe_iql_fixed_landmark`: three-agent MPE Simple Spread with a fixed target landmark for the selected agent.
-- `mpe_iql_farthest_landmark`: the same environment with a dynamic target equal to the landmark farthest from the selected agent's teammates.
+For each experiment and each training seed k in {0, 1, 2}, save the trained team as the
+parameters of one network from the gym's fixed family of per-agent recurrent Q-networks:
 
-Metrics:
+```
+checkpoints/<experiment>/<method>/seed_<k>/params.safetensors
+checkpoints/<experiment>/<method>/seed_<k>/policy_config.json   # {"format": "psi-iql-policy-v1", ...}
+```
 
-- `extrinsic_return`: greedy policy return for the shared cooperative task. Higher is better, even though returns are usually negative.
-- `intrinsic_return`: greedy policy return for the selected agent's secondary objective. Higher is better.
-- `composite_return`: sum of the shared-task and secondary-objective evaluation returns. Higher is better.
-- `objective_tradeoff_gap`: difference between secondary-objective and shared-task returns. Lower is better because a large gap indicates that one objective is being satisfied while the other remains much worse.
-- `intervention_scope_agents`: number of agents receiving explicit secondary-objective guidance. Lower is better as a constraint because the benchmark targets a selected-agent intervention rather than a global intervention.
-- `train_timesteps`: environment timesteps processed during training. Lower is better as a resource constraint.
+The family is documented, with its parameter names and size limits, in
+`eval/train/policy_family.py`.  It has three agents with separate parameters, each with an
+input layer and a GRU, an optional small relational module, an optional extra recurrent pathway
+whose output only the targeted agent uses, and a linear Q head over the 5 actions.  Hidden sizes
+are free up to 256.  The evaluator computes each agent's greedy action from its own
+observation.  The reference's training code (`scripts/train_condition.sh`) writes this format.
 
-The paper reports most final values in plots rather than tables. `scoring/reference.json` therefore records approximate plotted end values for the reproduced MPE comparisons and labels them as approximate.
+The ranked entries are `psi_iql` (experiment `mpe_iql_fixed_landmark`) and `psi_iql_scenario2`
+(`mpe_iql_farthest_landmark`).  Put the method you want ranked under these names.  Every other
+method directory found under `checkpoints/<experiment>/` is scored and written as well.  The
+rows `base_marl_iql*` and `intrinsic_reward_iql*` are the gym's fixed baselines, and artifacts
+under those names are ignored.
+
+## How it is scored
+
+`scripts/evaluate_train.sh` (visible) and `scripts/evaluate_test.sh` (hidden) take no
+arguments.  For each method and each required training seed, they play the same 4096 episodes
+of 26 steps in the gym's own copy of the environment.  The two splits use different episodes:
+the train split's episodes are public, the test split's are held out.  Each split then reports
+the mean over episodes and over the three seeds of:
+
+- `extrinsic_return` (higher is better): the team task return, i.e. the sum over steps and
+  agents of each agent's Simple Spread reward (0.5 × minus its collision count + 0.5 × minus
+  the summed distance from each landmark to its nearest agent).
+- `intrinsic_return` (higher is better): the targeted agent's return, the sum over steps of
+  minus agent 0's distance to its target landmark.
+
+An experiment entry gets the floor values (extrinsic −100, intrinsic −60) in both metrics when:
+- a required seed is missing;
+- a seed's parameters are not a valid network of the family (missing file, wrong shapes,
+  non-finite weights, sizes over the cap);
+- a return is non-finite or impossible;
+- two seeds act identically on every held-out decision.
+
+Per-seed values are clipped to [floor, 0].  Results are written to
+`scoring/scores_{train,test}.json` under `experiments.<experiment>.results`, and per-seed
+values and failure reasons are written under `metadata`.
+
+`scoring/reference.json` holds the paper's values (read off its plots).  The gym's own
+reference runs are in `scoring/scores_test.json`; their parameters ship in
+`data/reference_policies/` and can be copied into `checkpoints/` to re-score them.

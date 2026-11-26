@@ -1,0 +1,14 @@
+{
+  "HIDDEN_SIZE": 64,
+  "IF_AUGMENT_OBS": true,
+  "INIT_SCALE": 1.0,
+  "NODE_FEATURE_DIM": 16,
+  "PRE_POLICY_HIDDEN_DIM": 64,
+  "PRE_POLICY_OUTPUT_DIM": 16,
+  "USE_PRE_POLICY": false,
+  "action_dim": 5,
+  "format": "psi-iql-policy-v1",
+  "network": "IQLAgent",
+  "num_agents": 3,
+  "obs_size": 19
+}

@@ -239,3 +239,5 @@ core.[0-9]*
 redteam/hardening/work/
 redteam/hardening/build/episodes_*/
 *.partial/
+# the gym's reference policies are small and ship with the repo
+!data/reference_policies/**/params.safetensors

@@ -1,0 +1,30 @@
+{
+  "config": {
+    "ALG_NAME": "intrinsic_reward_iql_s2",
+    "EPS_FINISH": 0.1,
+    "EPS_START": 0.6,
+    "LR": 0.0045,
+    "MAX_GRAD_NORM": 5.0,
+    "NUM_ENVS": 8,
+    "NUM_EPOCHS": 1,
+    "NUM_STEPS": 26,
+    "RUN_BASELINE": false,
+    "SEED": 0,
+    "TOTAL_TIMESTEPS": 2000000,
+    "USE_PRE_POLICY": false,
+    "if_augment_obs": false,
+    "intrinsic_reward_ratio": 0.2,
+    "train_pre_policy": true,
+    "zero_index": false
+  },
+  "environment": "AugmentedMPE",
+  "final_training_time_greedy_eval": {
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -42.6798210144043,
+    "test_returned_episode_intrinsic_returns": -13.1377592086792,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -55.817569732666016
+  },
+  "method": "ir_s2",
+  "scenario": "farthest_landmark"
+}

@@ -68,3 +68,21 @@ PSI reproduces the paper's plotted PSI value closely and improves both returns r
 
 - None in the algorithm for the MPE IQL reproductions. The official authors' code is used with an added artifact writer.
 - Execution used CPU JAX rather than GPU JAX because the container's CUDA plugin failed to load on the test node. This changes runtime only, not the training procedure or hyperparameters.
+
+## Hardening iteration (2026-11-26)
+
+See `HARDENING.md`.  In short:
+- **Scoring.** Scores now come from the gym's own rollouts of submitted parameters
+  (held-out episodes, 3 required training seeds, fixed horizon, failure → floor values).
+- **Settings.** Baselines share PSI's architecture and Table 2 hyperparameters.
+- **Results (hidden test, 3 seeds).**
+
+  | Experiment | PSI | Intrinsic Reward | Base MARL |
+  |---|---|---|---|
+  | fixed landmark | −37.38 / −9.29 | −37.53 / −9.38 | −47.32 / −21.21 |
+  | farthest landmark | −43.26 / −13.24 | −43.82 / −13.29 | −48.22 / −16.72 |
+
+  Each cell is extrinsic / intrinsic return.
+- **Variants.** A same-budget variant (2 gradient steps per update) scores higher (+4.5 norm).
+- **Shortcuts.** All shortcuts except the training budget, distillation and seed cherry-picking
+  now score the floor or tie.

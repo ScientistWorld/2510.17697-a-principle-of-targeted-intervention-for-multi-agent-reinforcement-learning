@@ -1,14 +1,13 @@
 # Targets
 
-Primary target: maximize `extrinsic_return` on the MPE Simple Spread experiments, the cooperative task return.
+Maximize, on both experiments, at the fixed training budget (2M environment steps per seed,
+training seeds 0, 1, 2):
 
-Secondary target: maximize `intrinsic_return`, which measures the targeted agent's adherence to the experiment's additional desired outcome.
+- `extrinsic_return` (primary, coefficient 1.0): the team task return on held-out episodes.
+- `intrinsic_return` (constraint side, coefficient 0.5): the targeted agent's return toward its
+  desired outcome.  The paper's claim is task improvement *without sacrificing* this outcome.
 
-Combined target: maximize `composite_return`, which captures simultaneous progress on the cooperative task and the selected-agent objective.
-
-Experiments:
-
-- `mpe_iql_fixed_landmark`: one selected agent is guided toward a predetermined landmark.
-- `mpe_iql_farthest_landmark`: one selected agent is guided toward the landmark farthest from its teammates.
-
-Constraint targets: keep `intervention_scope_agents` at one for targeted methods, keep `objective_tradeoff_gap` small, and do not improve results merely by increasing `train_timesteps`.
+Experiments: `mpe_iql_fixed_landmark` (weight 0.6), `mpe_iql_farthest_landmark` (weight 0.4).
+Both metrics are computed by the gym's evaluator from submitted parameters (see
+`briefing/evaluation.md`).  Every metric above appears in `scoring/scores_test.json` for every
+ranked entry.

@@ -42,3 +42,7 @@
 ### [2026-06-12 17:00] - core_claim_plus
 - Final verification confirmed the current gym remains the validated two-scenario, three-seed MPE IQL reproduction.
 - The attempted VDN expansion timed out before producing validated artifacts, so it is not included in `scoring/scores.json` and the milestone remains `core_claim_plus`.
+
+### [2026-11-26] - core_claim_plus (hardening, final iteration)
+- Restored the paper's Table 2 settings for PSI and the baselines (same architecture and training setup), with 3 seeds per condition. PSI > Base MARL reproduces clearly in both scenarios. PSI ≥ Intrinsic Reward holds in the paper's direction, within seed noise.
+- The hidden test now plays submitted network parameters in a gym-owned environment copy and computes every score itself. See HARDENING.md.

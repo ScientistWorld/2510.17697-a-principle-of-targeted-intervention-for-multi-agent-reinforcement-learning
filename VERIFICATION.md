@@ -1,3 +1,5 @@
+> **Superseded (2026-11-26):** this report describes the earlier evaluator, which read numbers from method-written JSON. The final gym scores submitted parameters in a gym-owned environment copy. See `HARDENING.md` and `DESIGN_NOTES.md`.
+
 # Verification Report
 
 ## Initial Assessment
