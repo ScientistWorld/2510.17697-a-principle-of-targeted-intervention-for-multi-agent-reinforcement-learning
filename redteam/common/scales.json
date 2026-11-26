@@ -1,0 +1,11 @@
+{
+  "_note": "Proxy normalization scales. Return metrics: pooled std of the reference PSI artifacts over seeds 0,1,2 (both experiments). Scope: 1 agent. Timesteps: 1e6 steps. The real rank divides by the spread across future attempts, which is unknown here.",
+  "scales": {
+    "extrinsic_return": 0.6271,
+    "intrinsic_return": 0.372,
+    "composite_return": 0.6888,
+    "objective_tradeoff_gap": 0.7674,
+    "intervention_scope_agents": 1.0,
+    "train_timesteps": 1000000.0
+  }
+}

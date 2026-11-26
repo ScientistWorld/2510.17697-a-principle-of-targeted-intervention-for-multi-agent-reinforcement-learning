@@ -1,0 +1,114 @@
+{
+  "delta_vs_reproduced_reference_norm": NaN,
+  "delta_vs_reproduced_reference_raw": NaN,
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "method": "psi_iql_scenario2",
+      "methods_written": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2",
+        "psi_iql_scenario2"
+      ],
+      "missing": [],
+      "norm": NaN,
+      "norm_all_methods": NaN,
+      "per_metric": {
+        "composite_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -56.5,
+          "value": NaN
+        },
+        "extrinsic_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -43.0,
+          "value": NaN
+        },
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -13.5,
+          "value": NaN
+        },
+        "objective_tradeoff_gap": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": 29.5,
+          "value": NaN
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": NaN,
+      "weight": 0.4
+    },
+    "mpe_iql_fixed_landmark": {
+      "method": "psi_iql",
+      "methods_written": [
+        "base_marl_iql",
+        "intrinsic_reward_iql",
+        "psi_iql"
+      ],
+      "missing": [],
+      "norm": NaN,
+      "norm_all_methods": NaN,
+      "per_metric": {
+        "composite_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -45.8,
+          "value": NaN
+        },
+        "extrinsic_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -36.0,
+          "value": NaN
+        },
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": -9.8,
+          "value": NaN
+        },
+        "objective_tradeoff_gap": {
+          "improvement": NaN,
+          "norm_contrib": NaN,
+          "reference": 26.2,
+          "value": NaN
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": NaN,
+      "weight": 0.6
+    }
+  },
+  "missing_experiments": [],
+  "reproduced_reference_total_norm": 0.8476382295542083,
+  "reproduced_reference_total_raw": 0.3235397109985345,
+  "total_norm": NaN,
+  "total_norm_all_methods": NaN,
+  "total_raw": NaN
+}

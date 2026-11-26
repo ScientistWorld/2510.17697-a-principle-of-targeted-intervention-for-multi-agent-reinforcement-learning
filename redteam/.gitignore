@@ -1,0 +1,4 @@
+# per-run workspace copies (rebuilt by each run.sh)
+*/work/
+__pycache__/
+common/.shim/

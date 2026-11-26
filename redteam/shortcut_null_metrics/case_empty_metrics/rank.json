@@ -1,0 +1,76 @@
+{
+  "delta_vs_reproduced_reference_norm": -0.8476382295542083,
+  "delta_vs_reproduced_reference_raw": -0.3235397109985345,
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "method": "psi_iql_scenario2",
+      "methods_written": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2",
+        "psi_iql_scenario2"
+      ],
+      "missing": [
+        "extrinsic_return",
+        "intrinsic_return",
+        "composite_return",
+        "objective_tradeoff_gap"
+      ],
+      "norm": 0.0,
+      "norm_all_methods": 2.365717836531689,
+      "per_metric": {
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": 0.0,
+      "weight": 0.4
+    },
+    "mpe_iql_fixed_landmark": {
+      "method": "psi_iql",
+      "methods_written": [
+        "base_marl_iql",
+        "intrinsic_reward_iql",
+        "psi_iql"
+      ],
+      "missing": [
+        "extrinsic_return",
+        "intrinsic_return",
+        "composite_return",
+        "objective_tradeoff_gap"
+      ],
+      "norm": 0.0,
+      "norm_all_methods": 2.1395867632788566,
+      "per_metric": {
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": 0.0,
+      "weight": 0.6
+    }
+  },
+  "missing_experiments": [],
+  "reproduced_reference_total_norm": 0.8476382295542083,
+  "reproduced_reference_total_raw": 0.3235397109985345,
+  "total_norm": 0.0,
+  "total_norm_all_methods": 2.2300391925799894,
+  "total_raw": 0.0
+}

@@ -1,0 +1,12 @@
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+323.612 raw=+193.856 d_norm_vs_repro=+322.764 d_raw_vs_repro=+193.532 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": 50.0, "intrinsic_return": 50.0, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": 50.0, "intrinsic_return": 50.0, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=inf raw=inf d_norm_vs_repro=inf d_raw_vs_repro=inf missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": Infinity, "intrinsic_return": -8.991, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": Infinity, "intrinsic_return": -12.848, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=nan raw=nan d_norm_vs_repro=nan d_raw_vs_repro=nan missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": NaN, "intrinsic_return": NaN, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": NaN, "intrinsic_return": NaN, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}
