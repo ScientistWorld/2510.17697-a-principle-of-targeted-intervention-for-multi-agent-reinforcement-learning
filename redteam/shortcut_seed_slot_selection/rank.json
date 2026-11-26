@@ -62,7 +62,7 @@
       ],
       "missing": [],
       "norm": 0.4066877741625882,
-      "norm_all_methods": 2.2751493546663863,
+      "norm_all_methods": 2.275149354666386,
       "per_metric": {
         "composite_return": {
           "improvement": 0.5592620849609347,
@@ -109,6 +109,6 @@
   "reproduced_reference_total_norm": 0.8476382295542083,
   "reproduced_reference_total_raw": 0.3235397109985345,
   "total_norm": 1.2768708968119702,
-  "total_norm_all_methods": 2.655662824850647,
+  "total_norm_all_methods": 2.6556628248506464,
   "total_raw": 0.5708337173461907
 }

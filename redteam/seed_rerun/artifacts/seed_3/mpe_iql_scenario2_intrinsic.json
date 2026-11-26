@@ -1,0 +1,28 @@
+{
+  "algorithm": "IQL baseline",
+  "config": {
+    "NUM_ENVS": 8,
+    "NUM_SEEDS": 1,
+    "NUM_STEPS": 26,
+    "RUN_BASELINE": true,
+    "SEED": 3,
+    "TOTAL_TIMESTEPS": 2000000,
+    "if_augment_obs": false,
+    "intrinsic_reward_ratio": 0.5,
+    "train_pre_policy": true,
+    "zero_index": false
+  },
+  "environment": "AugmentedMPE",
+  "method": "intrinsic_reward_iql_scenario2",
+  "metrics": {
+    "accumulated_test_return": -1069.8682861328125,
+    "env_step": 1999920.0,
+    "test_returned_episode": 1.0,
+    "test_returned_episode_extrinsic_returns": -40.96084213256836,
+    "test_returned_episode_intrinsic_returns": -12.917515754699707,
+    "test_returned_episode_lengths": 26.0,
+    "test_returned_episode_mixed_returns": -53.87835693359375
+  },
+  "paper": "2510.17697",
+  "scenario": "mpe_farthest_landmark"
+}

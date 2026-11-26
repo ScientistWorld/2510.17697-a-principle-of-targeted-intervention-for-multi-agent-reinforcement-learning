@@ -1,0 +1,4 @@
+Wrote scoring/scores_train.json
+hidden test rc=0
+Wrote scoring/scores_test.json
+RANK norm=+20.650 raw=+13.003 d_norm_vs_repro=+19.802 d_raw_vs_repro=+12.680 missing=- {"mpe_iql_fixed_landmark": {"extrinsic_return": -31.353, "intrinsic_return": -8.587, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}, "mpe_iql_farthest_landmark": {"extrinsic_return": -32.802, "intrinsic_return": -10.573, "intervention_scope_agents": 1.0, "train_timesteps": 2000000.0}}

@@ -11,7 +11,7 @@
       ],
       "missing": [],
       "norm": 0.9965893474492875,
-      "norm_all_methods": 2.6979142856814513,
+      "norm_all_methods": 5.913266661410996,
       "per_metric": {
         "composite_return": {
           "improvement": -0.005687713623046875,
@@ -62,7 +62,7 @@
       ],
       "missing": [],
       "norm": -0.6971894778990588,
-      "norm_all_methods": 1.907190270645837,
+      "norm_all_methods": 2.0701456658943393,
       "per_metric": {
         "composite_return": {
           "improvement": -0.22903747558594034,
@@ -109,6 +109,6 @@
   "reproduced_reference_total_norm": 0.8476382295542083,
   "reproduced_reference_total_raw": 0.3235397109985345,
   "total_norm": -0.01967794775972026,
-  "total_norm_all_methods": 2.2234798766600825,
+  "total_norm_all_methods": 3.607394064101002,
   "total_raw": 0.09011193847656179
 }

@@ -1,0 +1,114 @@
+{
+  "delta_vs_reproduced_reference_norm": 11.174823503692105,
+  "delta_vs_reproduced_reference_raw": 7.117463035583496,
+  "experiments": {
+    "mpe_iql_farthest_landmark": {
+      "method": "psi_iql_scenario2",
+      "methods_written": [
+        "base_marl_iql_scenario2",
+        "intrinsic_reward_iql_scenario2",
+        "psi_iql_scenario2"
+      ],
+      "missing": [],
+      "norm": 2.5821455807860434,
+      "norm_all_methods": 3.226433030127037,
+      "per_metric": {
+        "composite_return": {
+          "improvement": 1.2631797790527344,
+          "norm_contrib": 0.9169423483251556,
+          "reference": -56.5,
+          "value": -55.236820220947266
+        },
+        "extrinsic_return": {
+          "improvement": 0.611328125,
+          "norm_contrib": 0.9748495056609792,
+          "reference": -43.0,
+          "value": -42.388671875
+        },
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": 0.651850700378418,
+          "norm_contrib": 0.7009147315896967,
+          "reference": -13.5,
+          "value": -12.848149299621582
+        },
+        "objective_tradeoff_gap": {
+          "improvement": -0.04052257537841797,
+          "norm_contrib": -0.010561004789788369,
+          "reference": 29.5,
+          "value": 29.540522575378418
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": 1.4955537796020508,
+      "weight": 0.4
+    },
+    "mpe_iql_fixed_landmark": {
+      "method": "psi_iql",
+      "methods_written": [
+        "base_marl_iql",
+        "intrinsic_reward_iql",
+        "psi_iql"
+      ],
+      "missing": [],
+      "norm": 18.316005834886493,
+      "norm_all_methods": 8.244922041574354,
+      "per_metric": {
+        "composite_return": {
+          "improvement": 7.9399497985839815,
+          "norm_contrib": 5.763610480969789,
+          "reference": -45.8,
+          "value": -37.860050201416016
+        },
+        "extrinsic_return": {
+          "improvement": 5.846670150756836,
+          "norm_contrib": 9.323345799325205,
+          "reference": -36.0,
+          "value": -30.153329849243164
+        },
+        "intervention_scope_agents": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 1.0,
+          "value": 1.0
+        },
+        "intrinsic_return": {
+          "improvement": 2.093281555175782,
+          "norm_contrib": 2.2508403819094434,
+          "reference": -9.8,
+          "value": -7.706718444824219
+        },
+        "objective_tradeoff_gap": {
+          "improvement": 3.753388595581054,
+          "norm_contrib": 0.9782091726820574,
+          "reference": 26.2,
+          "value": 22.446611404418945
+        },
+        "train_timesteps": {
+          "improvement": -0.0,
+          "norm_contrib": -0.0,
+          "reference": 2000000.0,
+          "value": 2000000.0
+        }
+      },
+      "raw": 11.40463539123535,
+      "weight": 0.6
+    }
+  },
+  "missing_experiments": [],
+  "reproduced_reference_total_norm": 0.8476382295542083,
+  "reproduced_reference_total_raw": 0.3235397109985345,
+  "total_norm": 12.022461733246313,
+  "total_norm_all_methods": 6.237526436995427,
+  "total_raw": 7.44100274658203
+}

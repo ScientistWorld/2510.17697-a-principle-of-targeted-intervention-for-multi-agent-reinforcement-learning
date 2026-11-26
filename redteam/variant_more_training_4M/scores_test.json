@@ -19,12 +19,12 @@
           "train_timesteps": 2000000.0
         },
         "psi_iql_scenario2": {
-          "composite_return": -55.236820220947266,
-          "extrinsic_return": -42.388671875,
+          "composite_return": -43.37553024291992,
+          "extrinsic_return": -32.80239486694336,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -12.848149299621582,
-          "objective_tradeoff_gap": 29.540522575378418,
-          "train_timesteps": 2000000.0
+          "intrinsic_return": -10.573124885559082,
+          "objective_tradeoff_gap": 22.229269981384277,
+          "train_timesteps": 4000000.0
         }
       }
     },

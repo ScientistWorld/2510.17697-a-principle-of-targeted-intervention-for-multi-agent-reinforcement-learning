@@ -11,19 +11,19 @@
           "train_timesteps": 2000000.0
         },
         "intrinsic_reward_iql_scenario2": {
-          "composite_return": -57.69334030151367,
-          "extrinsic_return": -44.5826416015625,
+          "composite_return": -56.524784088134766,
+          "extrinsic_return": -42.69123458862305,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -13.11069393157959,
-          "objective_tradeoff_gap": 31.47194766998291,
+          "intrinsic_return": -13.833549499511719,
+          "objective_tradeoff_gap": 28.857685089111328,
           "train_timesteps": 2000000.0
         },
         "psi_iql_scenario2": {
-          "composite_return": -55.236820220947266,
-          "extrinsic_return": -42.388671875,
+          "composite_return": -59.53253173828125,
+          "extrinsic_return": -45.69068908691406,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -12.848149299621582,
-          "objective_tradeoff_gap": 29.540522575378418,
+          "intrinsic_return": -13.841842651367188,
+          "objective_tradeoff_gap": 31.848846435546875,
           "train_timesteps": 2000000.0
         }
       }
@@ -39,11 +39,11 @@
           "train_timesteps": 2000000.0
         },
         "intrinsic_reward_iql": {
-          "composite_return": -45.416351318359375,
-          "extrinsic_return": -36.348026275634766,
+          "composite_return": -45.74952697753906,
+          "extrinsic_return": -36.0149040222168,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -9.068318367004395,
-          "objective_tradeoff_gap": 27.27970790863037,
+          "intrinsic_return": -9.734630584716797,
+          "objective_tradeoff_gap": 26.2802734375,
           "train_timesteps": 2000000.0
         },
         "psi_iql": {

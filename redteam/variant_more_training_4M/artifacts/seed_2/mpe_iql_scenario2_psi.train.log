@@ -108,3 +108,5 @@ farthest landmark
 Traced<ShapedArray(float32[3])>with<DynamicJaxprTrace(level=8/0)>
 train intrinsic
 train intrinsic
+Wrote reproduction artifact to /home/user/redteam/variant_more_training_4M/artifacts/seed_2/mpe_iql_scenario2_psi.json
+Wrote 21 test-evaluation points to /home/user/redteam/variant_more_training_4M/artifacts/seed_2/mpe_iql_scenario2_psi.curves.json

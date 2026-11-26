@@ -11,11 +11,11 @@
           "train_timesteps": 2000000.0
         },
         "intrinsic_reward_iql_scenario2": {
-          "composite_return": -57.69334030151367,
-          "extrinsic_return": -44.5826416015625,
+          "composite_return": -53.87835693359375,
+          "extrinsic_return": -40.96084213256836,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -13.11069393157959,
-          "objective_tradeoff_gap": 31.47194766998291,
+          "intrinsic_return": -12.917515754699707,
+          "objective_tradeoff_gap": 28.043326377868652,
           "train_timesteps": 2000000.0
         },
         "psi_iql_scenario2": {
@@ -39,11 +39,11 @@
           "train_timesteps": 2000000.0
         },
         "intrinsic_reward_iql": {
-          "composite_return": -45.416351318359375,
-          "extrinsic_return": -36.348026275634766,
+          "composite_return": -45.4129524230957,
+          "extrinsic_return": -35.88326644897461,
           "intervention_scope_agents": 1.0,
-          "intrinsic_return": -9.068318367004395,
-          "objective_tradeoff_gap": 27.27970790863037,
+          "intrinsic_return": -9.529685974121094,
+          "objective_tradeoff_gap": 26.353580474853516,
           "train_timesteps": 2000000.0
         },
         "psi_iql": {
